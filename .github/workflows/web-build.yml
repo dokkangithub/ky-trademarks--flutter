@@ -5,6 +5,9 @@ on:
     branches: [main, perf-and-bilingual]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -43,3 +46,16 @@ jobs:
           name: ky-clientarea-web
           path: build/web
           retention-days: 30
+
+      # Ready-to-upload copy of the site on the `web-release` branch
+      # (GitHub -> branch web-release -> Code -> Download ZIP).
+      - name: Publish build to web-release branch
+        if: github.event_name != 'pull_request'
+        run: |
+          cd build/web
+          git init -q -b web-release
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Web build from ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" web-release
