@@ -12,6 +12,7 @@ import '../../resources/ImagesConstant.dart';
 import '../../resources/Color_Manager.dart';
 import '../../resources/StringManager.dart';
 import '../../utilits/Local_User_Data.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 
 Future<void> saveUserData(UserModel data) async {
@@ -230,7 +231,7 @@ OutlineInputBorder borderStyle = OutlineInputBorder(
 validateObjects() {
   return (val) {
     if (val == null || val == "") {
-      return "هذا الحقل مطلوب";
+      return 'this_field_is_required'.tr();
     } else {
       return null;
     }
@@ -365,6 +366,6 @@ String convertStateBrandNumberToString(int state) {
     case 10:
       return StringConstant.appealBrandRegistration;
     default:
-      return "لا يوجد حالة علامة ";
+      return 'no_trademark_status'.tr();
   }
 }

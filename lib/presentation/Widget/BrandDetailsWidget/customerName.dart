@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../resources/StringManager.dart';
 import '../../Controllar/GetBrandDetailsProvider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerName extends StatelessWidget {
   const CustomerName({ required this.context,
@@ -15,7 +16,7 @@ final BuildContext context;
     Row(
           children: [
             Text(
-              "اسم مقدم الطلب : ",
+              'applicant_name_2'.tr(),
               style: Theme.of(context).textTheme.displayMedium?.copyWith(
                   fontSize: 14,
                   fontFamily:StringConstant.fontName

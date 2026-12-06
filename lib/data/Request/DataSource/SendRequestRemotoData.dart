@@ -7,6 +7,7 @@ import 'dart:io' as file;
 import 'package:kyuser/network/SuccessResponse.dart';
 import '../../../core/Constant/Api_Constant.dart';
 import '../../../network/RestApi/Comman.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:flutter/foundation.dart'; // For kIsWeb
 import 'package:image_picker/image_picker.dart'; // For XFile
@@ -100,15 +101,15 @@ class SendRequestToRemoteData extends BaseSendRequestRemotoData {
 
       if (response.statusCode == 200) {
         print("-------------------");
-        return SuccessResponse(message: "تم تنفيذ طلبك بنجاح");
+        return SuccessResponse(message: 'your_request_was_completed_successfully'.tr());
       } else {
-        final errorMessage = json.decode(response.body)["message"] ?? "فشل تنفيذ الطلب";
+        final errorMessage = json.decode(response.body)["message"] ?? 'request_failed_2'.tr();
         return SuccessResponse(message: errorMessage);
       }
     } catch (e) {
       print(e.toString());
       toast(e.toString()); // Assuming toast is available from Comman.dart
-      return SuccessResponse(message: "فشل تنفيذ طلبك: $e");
+      return SuccessResponse(message: 'your_request_failed'.tr(args: ['${e}']));
     }
   }
 }

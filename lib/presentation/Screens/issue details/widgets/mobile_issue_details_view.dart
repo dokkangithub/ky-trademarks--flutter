@@ -116,7 +116,7 @@ class MobileIssueDetailsView extends StatelessWidget {
 
               // Issue Title
               Text(
-                "قضية رقم ${issueDetails.id}",
+                'case_no'.tr(args: ['${issueDetails.id}']),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 24,
@@ -193,7 +193,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "معلومات القضية",
+                'case_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -207,11 +207,11 @@ class MobileIssueDetailsView extends StatelessWidget {
           const SizedBox(height: 16),
 
           // Issue Details
-          _buildInfoRow("رقم القضية", issueDetails.id.toString()),
+          _buildInfoRow('case_number'.tr(), issueDetails.id.toString()),
           _buildInfoRow(
-              "نوع القضية", _getIssueTypeText(issueDetails.refusedType)),
-          _buildInfoRow("تاريخ الإنشاء", _formatDate(issueDetails.createdAt)),
-          _buildInfoRow("آخر تحديث", _formatDate(issueDetails.updatedAt)),
+              'case_type'.tr(), _getIssueTypeText(issueDetails.refusedType)),
+          _buildInfoRow('created_on'.tr(), _formatDate(issueDetails.createdAt)),
+          _buildInfoRow('last_update'.tr(), _formatDate(issueDetails.updatedAt)),
         ],
       ),
     );
@@ -254,7 +254,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "معلومات العلامة التجارية",
+                'trademark_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -268,14 +268,14 @@ class MobileIssueDetailsView extends StatelessWidget {
           const SizedBox(height: 16),
 
           // Brand Details
-          _buildInfoRow("اسم العلامة", issueDetails.brand.brandName),
-          _buildInfoRow("رقم العلامة", issueDetails.brand.brandNumber),
+          _buildInfoRow('trademark_name'.tr(), issueDetails.brand.brandName),
+          _buildInfoRow('brand_number'.tr(), issueDetails.brand.brandNumber),
           if (issueDetails.brand.brandDescription != null &&
               issueDetails.brand.brandDescription!.isNotEmpty)
-            _buildInfoRow("وصف العلامة", issueDetails.brand.brandDescription!),
+            _buildInfoRow('trademark_description'.tr(), issueDetails.brand.brandDescription!),
           if (issueDetails.brand.brandDetails != null &&
               issueDetails.brand.brandDetails!.isNotEmpty)
-            _buildInfoRow("تفاصيل العلامة", issueDetails.brand.brandDetails!),
+            _buildInfoRow('trademark_details'.tr(), issueDetails.brand.brandDetails!),
         ],
       ),
     );
@@ -317,7 +317,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "معلومات العميل",
+                'client_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -330,12 +330,12 @@ class MobileIssueDetailsView extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          _buildInfoRow("الاسم", issueDetails.customer.name),
-          _buildInfoRow("البريد الإلكتروني", issueDetails.customer.email),
-          _buildInfoRow("رقم الهاتف", issueDetails.customer.phone),
+          _buildInfoRow('name_2'.tr(), issueDetails.customer.name),
+          _buildInfoRow('email_2'.tr(), issueDetails.customer.email),
+          _buildInfoRow('phone'.tr(), issueDetails.customer.phone),
           if (issueDetails.customer.address != null &&
               issueDetails.customer.address!.isNotEmpty)
-            _buildInfoRow("العنوان", issueDetails.customer.address!),
+            _buildInfoRow('address_2'.tr(), issueDetails.customer.address!),
 
           const SizedBox(height: 20),
 
@@ -356,7 +356,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "معلومات الشركة",
+                'company_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -369,10 +369,10 @@ class MobileIssueDetailsView extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          _buildInfoRow("اسم الشركة", issueDetails.company.companyName),
+          _buildInfoRow('company_name'.tr(), issueDetails.company.companyName),
           if (issueDetails.company.address != null &&
               issueDetails.company.address!.isNotEmpty)
-            _buildInfoRow("عنوان الشركة", issueDetails.company.address!),
+            _buildInfoRow('company_address'.tr(), issueDetails.company.address!),
         ],
       ),
     );
@@ -419,7 +419,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "تفاصيل القضية",
+                'case_details'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -436,14 +436,14 @@ class MobileIssueDetailsView extends StatelessWidget {
           if (refusedDetails.appealDate != null &&
               refusedDetails.appealDate!.isNotEmpty)
             _buildInfoRow(
-                "تاريخ الاستئناف", _formatDate(refusedDetails.appealDate!)),
+                'appeal_date'.tr(), _formatDate(refusedDetails.appealDate!)),
           if (refusedDetails.appealNumber != null &&
               refusedDetails.appealNumber!.isNotEmpty)
-            _buildInfoRow("رقم الاستئناف", refusedDetails.appealNumber!),
+            _buildInfoRow('appeal_number_2'.tr(), refusedDetails.appealNumber!),
           if (refusedDetails.refusedDate != null &&
               refusedDetails.refusedDate!.isNotEmpty)
             _buildInfoRow(
-                "تاريخ الرفض", _formatDate(refusedDetails.refusedDate!)),
+                'rejection_date'.tr(), _formatDate(refusedDetails.refusedDate!)),
         ],
       ),
     );
@@ -487,7 +487,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "إحصائيات القضية",
+                'case_statistics'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 18,
@@ -505,7 +505,7 @@ class MobileIssueDetailsView extends StatelessWidget {
             children: [
               Expanded(
                 child: _buildStatCard(
-                  "الجلسات",
+                  'sessions_3'.tr(),
                   statistics.sessionsCount.toString(),
                   Icons.event,
                   Colors.blue,
@@ -514,7 +514,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: _buildStatCard(
-                  "التذكيرات",
+                  'reminders'.tr(),
                   statistics.remindersCount.toString(),
                   Icons.notification_important,
                   Colors.orange,
@@ -529,7 +529,7 @@ class MobileIssueDetailsView extends StatelessWidget {
             children: [
               Expanded(
                 child: _buildStatCard(
-                  "الجلسات المكتملة",
+                  'completed_sessions'.tr(),
                   statistics.completedSessions.toString(),
                   Icons.check_circle,
                   Colors.green,
@@ -538,7 +538,7 @@ class MobileIssueDetailsView extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: _buildStatCard(
-                  "الجلسات المعلقة",
+                  'pending_sessions'.tr(),
                   statistics.pendingSessions.toString(),
                   Icons.pending,
                   Colors.red,
@@ -631,9 +631,9 @@ class MobileIssueDetailsView extends StatelessWidget {
   String _getIssueTypeText(String refusedType) {
     switch (refusedType.toLowerCase()) {
       case 'normal':
-        return 'قضية عادية';
+        return 'regular_case'.tr();
       case 'opposition':
-        return 'قضية اعتراض';
+        return 'opposition_case'.tr();
       default:
         return refusedType;
     }

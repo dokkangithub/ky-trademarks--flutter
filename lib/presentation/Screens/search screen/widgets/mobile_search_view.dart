@@ -12,6 +12,7 @@ import '../../../../utilits/Local_User_Data.dart';
 import '../../../Widget/BrandWidget.dart';
 import '../../../Widget/loading_widget.dart';
 import '../../../../resources/Route_Manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class MobileSearchView extends StatefulWidget {
   final TextEditingController searchController;
@@ -119,7 +120,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
       children: [
         const SizedBox(width: 40),
         Text(
-          "البحث",
+          'search'.tr(),
           style: TextStyle(
             fontSize: 20,
             color: Colors.white,
@@ -203,7 +204,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
               children: [
                 Icon(Icons.business_center_outlined, size: 16),
                 const SizedBox(width: 6),
-                Text("العلامات"),
+                Text('trademarks_3'.tr()),
               ],
             ),
           ),
@@ -213,7 +214,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
               children: [
                 Icon(Icons.gavel_outlined, size: 16),
                 const SizedBox(width: 6),
-                Text("القضايا"),
+                Text('issues'.tr()),
               ],
             ),
           ),
@@ -304,7 +305,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                 Icon(Icons.search, size: 22, color: Colors.white),
                 const SizedBox(width: 4),
                 Text(
-                  "بحث",
+                  'search_2'.tr(),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
@@ -323,8 +324,8 @@ class _MobileSearchViewState extends State<MobileSearchView> {
   InputDecoration _buildSearchFieldDecoration() {
     return InputDecoration(
       hintText: widget.currentSearchType == 0
-          ? "ابحث عن اسم العلامة التجارية..."
-          : "ابحث في القضايا...",
+          ? 'search_for_a_trademark_name'.tr()
+          : 'search_cases'.tr(),
       hintStyle: TextStyle(
         fontFamily: StringConstant.fontName,
         color: Colors.grey.shade500,
@@ -456,8 +457,8 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   widget.currentSearchType == 0
-                      ? "اكتشف عالم العلامات التجارية"
-                      : "استكشف قاعدة بيانات القضايا",
+                      ? 'discover_the_world_of_trademarks'.tr()
+                      : 'explore_the_cases_database'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontSize: 22,
@@ -476,8 +477,8 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text(
                   widget.currentSearchType == 0
-                      ? "ابحث عن العلامات التجارية المسجلة واستكشف تفاصيلها الكاملة"
-                      : "ابحث في قاعدة بيانات القضايا والملفات القانونية",
+                      ? 'search_registered_trademarks_and_explore_their'.tr()
+                      : 'search_the_database_of_cases_and'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontSize: 15,
@@ -637,7 +638,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${model.allBrands.length} علامة تجارية",
+                        'trademarks_4'.tr(args: ['${model.allBrands.length}']),
                         style: TextStyle(
                           fontFamily: StringConstant.fontName,
                           color: ColorManager.primary,
@@ -647,7 +648,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        "نتائج البحث عن: \"${widget.searchController.text}\"",
+                        'search_results_for'.tr(args: ['${widget.searchController.text}']),
                         style: TextStyle(
                           fontFamily: StringConstant.fontName,
                           color: Colors.grey.shade600,
@@ -667,7 +668,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      "المزيد متاح",
+                      'more_available'.tr(),
                       style: TextStyle(
                         fontFamily: StringConstant.fontName,
                         color: Colors.orange.shade700,
@@ -758,7 +759,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${model.searchResults.length} قضية",
+                        'cases_2'.tr(args: ['${model.searchResults.length}']),
                         style: TextStyle(
                           fontFamily: StringConstant.fontName,
                           color: ColorManager.primary,
@@ -768,7 +769,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        "نتائج البحث عن: \"${widget.searchController.text}\"",
+                        'search_results_for'.tr(args: ['${widget.searchController.text}']),
                         style: TextStyle(
                           fontFamily: StringConstant.fontName,
                           color: Colors.grey.shade600,
@@ -788,7 +789,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      "المزيد متاح",
+                      'more_available'.tr(),
                       style: TextStyle(
                         fontFamily: StringConstant.fontName,
                         color: Colors.orange.shade700,
@@ -887,7 +888,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                       children: [
                         Expanded(
                           child: Text(
-                            "قضية #${issue.id}",
+                            'case'.tr(args: ['${issue.id}']),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
@@ -919,7 +920,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
 
                     // Brand Name
                     Text(
-                      "العلامة: ${issue.brandName.isNotEmpty ? issue.brandName : 'غير محدد'}",
+                      'trademark_2'.tr(args: ['${issue.brandName.isNotEmpty ? issue.brandName : 'not_specified'.tr()}']),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey.shade700,
@@ -933,7 +934,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
 
                     // Date
                     Text(
-                      "تاريخ الإنشاء: ${issue.createdAt.isNotEmpty ? issue.createdAt.split(' ')[0] : 'غير محدد'}",
+                      'created_on_2'.tr(args: ['${issue.createdAt.isNotEmpty ? issue.createdAt.split(' ')[0] : 'not_specified'.tr()}']),
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey.shade600,
@@ -1006,7 +1007,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 16),
           Text(
-            "جاري البحث...",
+            'searching'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: ColorManager.primary,
@@ -1016,7 +1017,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 8),
           Text(
-            "يرجى الانتظار قليلاً",
+            'please_wait_a_moment'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: Colors.grey.shade600,
@@ -1069,7 +1070,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 16),
           Text(
-            "حدث خطأ في البحث",
+            'an_error_occurred_while_searching'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: Colors.red.shade700,
@@ -1079,7 +1080,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 8),
           Text(
-            "يرجى التحقق من الاتصال والمحاولة مرة أخرى",
+            'please_check_your_connection_and_try'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: Colors.red.shade600,
@@ -1104,7 +1105,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                 Icon(Icons.refresh, size: 18),
                 const SizedBox(width: 8),
                 Text(
-                  "إعادة المحاولة",
+                  'try_again'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontWeight: FontWeight.w600,
@@ -1159,7 +1160,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 20),
           Text(
-            "لا توجد نتائج",
+            'no_results'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: Colors.orange.shade700,
@@ -1170,7 +1171,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
           ),
           const SizedBox(height: 8),
           Text(
-            "لم نتمكن من العثور على نتائج مطابقة لبحثك",
+            'we_couldnt_find_any_results_matching'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               color: Colors.orange.shade600,
@@ -1199,7 +1200,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "اقتراحات للبحث",
+                      'search_tips'.tr(),
                       style: TextStyle(
                         fontFamily: StringConstant.fontName,
                         color: Colors.orange.shade700,
@@ -1211,7 +1212,7 @@ class _MobileSearchViewState extends State<MobileSearchView> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  "• جرب كلمات مختلفة أو أقصر\n• تأكد من الإملاء\n• استخدم مصطلحات أكثر عمومية",
+                  'try_different_or_shorter_words_check'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     color: Colors.orange.shade600,

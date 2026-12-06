@@ -150,7 +150,7 @@ class _AddRequestState extends State<AddRequest> {
               Image.asset('assets/images/registration.png', width: 150, height: 150),
               SizedBox(height: 20),
               Text(
-                "تم تقديم الطلب بنجاح",
+                'request_submitted_successfully'.tr(),
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontFamily: StringConstant.fontName,
                 ),

@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:provider/provider.dart';
 import 'package:kyuser/presentation/Controllar/notificationModel/notificationProvider.dart';
 import 'package:kyuser/utilits/Local_User_Data.dart';
+import 'package:kyuser/utilits/language_helper.dart';
 import 'package:oktoast/oktoast.dart';
 import 'app/app.dart';
 import 'core/Services_locator.dart';
@@ -278,11 +279,15 @@ void main() async {
 
   globalAccountData.setIsAdmin(false);
 
+  final startLocale = await AppLanguage.resolveStartLocale();
+
   runApp(EasyLocalization(
-    supportedLocales: [Locale('en', 'US'), Locale('ar', 'EG')],
+    supportedLocales: AppLanguage.supported,
     path: 'assets/translation',
-    fallbackLocale: Locale('ar', 'EG'),
-    startLocale: Locale('ar', 'EG'),
+    fallbackLocale: AppLanguage.arabic,
+    startLocale: startLocale,
+    // We pick the language ourselves (URL / saved choice), see AppLanguage.
+    saveLocale: false,
     child: OKToast(child: const MyApp()),
   ));
 }

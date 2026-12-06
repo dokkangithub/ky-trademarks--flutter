@@ -53,7 +53,7 @@ class RenovationsWidget extends StatelessWidget {
                                   brandDetailsDataEntity
                                               .AllResult[number].states ==
                                           "التجديدات"
-                                      ? 'مجددة'
+                                      ? 'renewed'.tr()
                                       : brandDetailsDataEntity
                                           .AllResult[number].states,
                                   brandDetailsDataEntity

@@ -183,7 +183,7 @@ class WebBrandDetailsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "تفاصيل العلامة".tr(),
+                  'trademark_details'.tr().tr(),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 28,
@@ -194,7 +194,7 @@ class WebBrandDetailsView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "معلومات شاملة عن العلامة التجارية وحالة الطلب",
+                  'complete_information_about_the_trademark_and'.tr(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 16,
@@ -288,7 +288,7 @@ class WebBrandDetailsView extends StatelessWidget {
 
           // User Name
           Text(
-            globalAccountData.getUsername() ?? 'المستخدم',
+            globalAccountData.getUsername() ?? 'user_2'.tr(),
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -327,7 +327,7 @@ class WebBrandDetailsView extends StatelessWidget {
                     color: ColorManager.primary, size: 16),
                 const SizedBox(width: 8),
                 Text(
-                  "حساب موثق",
+                  'verified_account'.tr(),
                   style: TextStyle(
                     color: ColorManager.primary,
                     fontSize: 12,
@@ -386,7 +386,7 @@ class WebBrandDetailsView extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  "تحميل ملف PDF بتفاصيل العلامة التجارية",
+                  'download_a_pdf_with_the_trademark'.tr(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 12,
@@ -474,7 +474,7 @@ class WebBrandDetailsView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "تفاصيل العلامة التجارية",
+                        'trademark_details_2'.tr(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -484,7 +484,7 @@ class WebBrandDetailsView extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "معلومات أساسية ومفصلة عن العلامة التجارية",
+                        'basic_and_detailed_trademark_information'.tr(),
                         style: TextStyle(
                           fontSize: 14,
                           color: const Color(0xFF64748B),
@@ -572,7 +572,7 @@ class WebBrandDetailsView extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          "نص مفصل",
+                          'detailed_text'.tr(),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -766,8 +766,8 @@ class WebBrandDetailsView extends StatelessWidget {
             : "category_details".tr(),
         model.brandDetails!.brand.brandDetails.replaceAll('<br>', '') ?? '',
       ],
-      ['اسم مقدم الطلب', model.brandDetails!.brand.applicant ?? ''],
-      ['عنوان مقدم الطلب', model.brandDetails!.brand.customerAddress ?? ''],
+      ['applicant_name'.tr(), model.brandDetails!.brand.applicant ?? ''],
+      ['applicant_address'.tr(), model.brandDetails!.brand.customerAddress ?? ''],
       ["customer_name".tr(), model.brandDetails!.brand.customerName ?? ''],
       ["order_date".tr(), model.brandDetails!.brand.applicationDate ?? ''],
       ["notes".tr(), model.brandDetails!.brand.notes ?? ''],
@@ -812,10 +812,10 @@ class WebBrandDetailsView extends StatelessWidget {
   }
 
   Widget _buildStatusWidget(BuildContext context, dynamic data, int index) {
-    if (data.name == StringConstant.processing) {
+    if (data.name == 'تحت الفحص الفني') {
       return proccessingWidget(data: [data], index: 0);
     }
-    if (data.name == StringConstant.accept) {
+    if (data.name == 'قبول') {
       return AcceptWidget(brandDetailsDataEntity: data);
     }
     if (data.states == "الرفض") {
@@ -842,11 +842,11 @@ class WebBrandDetailsView extends StatelessWidget {
       return ConditionalAcceptanceWidget(
           brandDetailsDataEntity: model.brandDetails!, number: index);
     }
-    if (data.states == StringConstant.giveUp) {
+    if (data.states == 'تنازل') {
       return GiveUpWidget(
           brandDetailsDataEntity: model.brandDetails!, number: index);
     }
-    if (data.states == StringConstant.appealBrandRegistration) {
+    if (data.states == 'الطعن في تسجيل العلامه') {
       return AppealBrandRegistration(
           brandDetailsDataEntity: model.brandDetails!, number: index);
     }
