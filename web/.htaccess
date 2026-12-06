@@ -1,0 +1,81 @@
+# Apache settings for the KY client area (Flutter web). Shipped with every build.
+
+Options -MultiViews
+AddType application/wasm .wasm
+AddType application/manifest+json .webmanifest
+
+# ---- Routing ----------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # /en and /ar open the same app in that language
+  RewriteRule ^(en|ar)/?$ index.html [L]
+
+  # single-page-app fallback
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ---- Serve the pre-compressed files the build ships (.br / .gz) -------------
+# (only when mod_headers is available, so the right Content-Encoding is sent)
+<IfModule mod_headers.c>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept-Encoding} br
+  RewriteCond %{REQUEST_FILENAME}.br -f
+  RewriteRule ^(.+)\.(js|json|wasm|ttf|otf|html|css|svg|mjs)$ $1.$2.br [L]
+
+  RewriteCond %{HTTP:Accept-Encoding} gzip
+  RewriteCond %{REQUEST_FILENAME}.gz -f
+  RewriteRule ^(.+)\.(js|json|wasm|ttf|otf|html|css|svg|mjs)$ $1.$2.gz [L]
+
+</IfModule>
+
+# Correct types + encoding for the pre-compressed files, and don't compress them twice
+<FilesMatch "\.js\.(br|gz)$">
+  ForceType text/javascript
+</FilesMatch>
+<FilesMatch "\.mjs\.(br|gz)$">
+  ForceType text/javascript
+</FilesMatch>
+<FilesMatch "\.json\.(br|gz)$">
+  ForceType application/json
+</FilesMatch>
+<FilesMatch "\.wasm\.(br|gz)$">
+  ForceType application/wasm
+</FilesMatch>
+<FilesMatch "\.(ttf|otf)\.(br|gz)$">
+  ForceType font/ttf
+</FilesMatch>
+<FilesMatch "\.html\.(br|gz)$">
+  ForceType text/html
+</FilesMatch>
+<FilesMatch "\.css\.(br|gz)$">
+  ForceType text/css
+</FilesMatch>
+<FilesMatch "\.svg\.(br|gz)$">
+  ForceType image/svg+xml
+</FilesMatch>
+<FilesMatch "\.br$">
+  Header set Content-Encoding br
+  Header append Vary Accept-Encoding
+  SetEnv no-gzip 1
+</FilesMatch>
+<FilesMatch "\.gz$">
+  Header set Content-Encoding gzip
+  Header append Vary Accept-Encoding
+  SetEnv no-gzip 1
+</FilesMatch>
+</IfModule>
+
+# ---- Caching ----------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Images and fonts: keep for a week
+  <FilesMatch "\.(png|jpe?g|gif|webp|svg|ico|ttf|otf|woff2?)(\.(br|gz))?$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # App code, translations, manifests, entry page: always check for a new release
+  <FilesMatch "\.(js|mjs|json|wasm|html)(\.(br|gz))?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
