@@ -7,6 +7,7 @@ import 'package:kyuser/utilits/Local_User_Data.dart';
 import '../../../core/Constant/Api_Constant.dart';
 import '../../../network/ErrorModel.dart';
 import '../../../presentation/Screens/login/Login.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 abstract class BaseGetCompanyRemoteData {
   Future<CompanyDataModel> getAllCompaniesFromRemote(context);
@@ -41,7 +42,7 @@ class GetCompanyRemoteData extends BaseGetCompanyRemoteData {
       // You still need to return or throw something to satisfy the function's return type
       throw ServerException(
         errorModel: ErrorModel(
-            message: "الحساب غير مفعل", statusCode: result.statusCode),
+            message: 'account_not_activated'.tr(), statusCode: result.statusCode),
       );
     } else {
       throw ServerException(

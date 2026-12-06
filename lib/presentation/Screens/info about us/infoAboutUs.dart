@@ -3,6 +3,7 @@ import 'package:kyuser/resources/Color_Manager.dart';
 import 'package:kyuser/resources/StringManager.dart';
 import 'widgets/mobile_info_view.dart';
 import 'widgets/web_info_view.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class InfoUs extends StatelessWidget {
   const InfoUs({super.key});
@@ -30,7 +31,7 @@ class InfoUs extends StatelessWidget {
       toolbarHeight: 60,
       centerTitle: true,
       title: Text(
-        "من نحن",
+        'about_us'.tr(),
         style: Theme.of(context).textTheme.displayLarge?.copyWith(
           color: Colors.white,
           fontFamily: StringConstant.fontName,

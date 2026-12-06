@@ -9,6 +9,7 @@ import '../../resources/Color_Manager.dart';
 import '../../resources/Route_Manager.dart';
 import '../../resources/StringManager.dart';
 import '../../utilits/Local_User_Data.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class PinScreen extends StatelessWidget {
   TextEditingController controller = TextEditingController(text: "");
@@ -115,11 +116,11 @@ class PinScreen extends StatelessWidget {
           GetBrandRemoteData getBrandRemoteData = GetBrandRemoteData();
           await getBrandRemoteData.adminPhone().then((value) {
           print(value);
-          openWhatsapp(context: context, number: value, text: " لقد نسيت الكود الخاص بي ارجو ارساله الي");
+          openWhatsapp(context: context, number: value, text: 'i_forgot_my_code_please_send'.tr());
           });
           },
             child: Text(
-              'نسيت الكود؟',
+              'forgot_the_code'.tr(),
 
                 style: TextStyle(
                 fontWeight: FontWeight.w600,
@@ -159,7 +160,7 @@ class PinScreen extends StatelessWidget {
           if (int.parse(text) == globalAccountData.getUserPin()) {
             Navigator.pushNamed(context, Routes.tabBarRoute);
           } else {
-            toast("عفواُ, هذة الكود خاطئ");
+            toast('sorry_this_code_is_incorrect'.tr());
           }
         }
       },

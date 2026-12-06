@@ -12,6 +12,7 @@ import '../Screens/disactive_accounts_screen.dart';
 import '../Screens/login/Login.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kyuser/utilits/Local_User_Data.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class LoginProvider extends ChangeNotifier {
   TextEditingController phoneController = TextEditingController();
@@ -87,7 +88,7 @@ class LoginProvider extends ChangeNotifier {
       } catch (e) {
         loading = false;
         notifyListeners();
-        toast("البيانات غير صحيحة");
+        toast('incorrect_credentials'.tr());
       }
     } else {
       toast(StringConstant.errorInternetNotAvailable);

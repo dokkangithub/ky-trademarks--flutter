@@ -410,7 +410,7 @@ class _WebProfileViewState extends State<WebProfileView> {
           ),
           const SizedBox(height: 16),
           Text(
-            "حدث خطأ في تحميل الشركاء",
+            'an_error_occurred_while_loading_partners'.tr(),
             style: TextStyle(
               color: Colors.grey.shade600,
               fontSize: 16,
@@ -615,7 +615,7 @@ class _WebProfileViewState extends State<WebProfileView> {
         await _openWhatsappCrossPlatform(
           context: context,
           number: phoneNumber,
-          text: "من فضلك , اريد انشاء حساب جديد",
+          text: 'please_i_want_to_create_a'.tr(),
         );
       }
     } catch (e) {

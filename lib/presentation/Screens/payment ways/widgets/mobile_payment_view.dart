@@ -244,7 +244,7 @@ class MobilePaymentView extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    "طرق الدفع المتاحة",
+                    'available_payment_methods'.tr(),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,

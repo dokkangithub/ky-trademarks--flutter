@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../resources/StringManager.dart';
 import '../../Controllar/GetBrandDetailsProvider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerAddress extends StatelessWidget {
   const CustomerAddress({ required this.context,
@@ -16,7 +17,7 @@ class CustomerAddress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "عنوان مقدم الطلب : ",
+          'applicant_address_2'.tr(),
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
               fontSize: 14,
               fontFamily:StringConstant.fontName

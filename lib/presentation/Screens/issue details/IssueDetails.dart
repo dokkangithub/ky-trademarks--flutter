@@ -13,6 +13,7 @@ import '../../Controllar/Issues/GetIssueDetailsProvider.dart';
 import '../../Widget/loading_widget.dart';
 import 'widgets/mobile_issue_details_view.dart';
 import 'widgets/web_issue_details_view.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class IssueDetails extends StatefulWidget {
   final int issueId;
@@ -104,9 +105,9 @@ class _IssueDetailsState extends State<IssueDetails> {
             customPosition: CustomTargetContentPosition(
               bottom: MediaQuery.of(context).size.height * 0.5,
             ),
-            child: const _TutorialText(
-              title: "معلومات القضية",
-              subtitle: "عرض تفاصيل القضية ونوعها وتاريخ الإنشاء",
+            child: _TutorialText(
+              title: 'case_information'.tr(),
+              subtitle: 'view_case_details_type_and_creation'.tr(),
             ),
           ),
         ],
@@ -121,9 +122,9 @@ class _IssueDetailsState extends State<IssueDetails> {
             customPosition: CustomTargetContentPosition(
               top: MediaQuery.of(context).size.height * 0.15,
             ),
-            child: const _TutorialText(
-              title: "معلومات العلامة التجارية",
-              subtitle: "تفاصيل العلامة التجارية المرتبطة بالقضية",
+            child: _TutorialText(
+              title: 'trademark_information'.tr(),
+              subtitle: 'details_of_the_trademark_linked_to'.tr(),
             ),
           ),
         ],
@@ -138,9 +139,9 @@ class _IssueDetailsState extends State<IssueDetails> {
             customPosition: CustomTargetContentPosition(
               bottom: MediaQuery.of(context).size.height * 0.5,
             ),
-            child: const _TutorialText(
-              title: "تفاصيل القضية",
-              subtitle: "عرض تفاصيل الاستئناف والمواعيد المهمة",
+            child: _TutorialText(
+              title: 'case_details'.tr(),
+              subtitle: 'view_appeal_details_and_important_dates'.tr(),
             ),
           ),
         ],
@@ -151,7 +152,7 @@ class _IssueDetailsState extends State<IssueDetails> {
   void _startTutorial() {
     _tutorialCoachMark = TutorialCoachMark(
       targets: _targetList,
-      textSkip: "تخطي",
+      textSkip: 'skip'.tr(),
       colorShadow: ColorManager.accent,
       opacityShadow: 0.9,
       alignSkip: AlignmentDirectional.topStart,
@@ -193,7 +194,7 @@ class _IssueDetailsState extends State<IssueDetails> {
       backgroundColor: ColorManager.primary,
       elevation: 0,
       title: Text(
-        "تفاصيل القضية",
+        'case_details'.tr(),
         style: TextStyle(
           fontFamily: StringConstant.fontName,
           color: Colors.white,
@@ -253,7 +254,7 @@ class _IssueDetailsState extends State<IssueDetails> {
             ),
             const SizedBox(height: 16),
             Text(
-              "جاري تحميل تفاصيل القضية...",
+              'loading_case_details'.tr(),
               style: TextStyle(
                 fontFamily: StringConstant.fontName,
                 color: ColorManager.primary,
@@ -281,7 +282,7 @@ class _IssueDetailsState extends State<IssueDetails> {
             ),
             const SizedBox(height: 16),
             Text(
-              "حدث خطأ في تحميل تفاصيل القضية",
+              'an_error_occurred_while_loading_case'.tr(),
               style: TextStyle(
                 fontFamily: StringConstant.fontName,
                 color: Colors.red.shade700,
@@ -301,7 +302,7 @@ class _IssueDetailsState extends State<IssueDetails> {
                 ),
               ),
               child: Text(
-                "إعادة المحاولة",
+                'try_again'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontWeight: FontWeight.w600,

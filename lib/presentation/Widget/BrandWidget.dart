@@ -6,6 +6,7 @@ import '../../domain/Brand/Entities/BrandEntity.dart';
 import '../../network/RestApi/Comman.dart';
 import '../../resources/StringManager.dart';
 import '../Screens/brand details/BrandDetails.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class BrandWidget extends StatelessWidget {
   final BuildContext context;
@@ -88,7 +89,7 @@ class BrandWidget extends StatelessWidget {
                     
                     // رقم العلامة
                     Text(
-                      "رقم العلامة: ${brand.brandNumber}",
+                      'trademark_number'.tr(args: ['${brand.brandNumber}']),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey.shade700,
@@ -101,7 +102,7 @@ class BrandWidget extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            brand.state.replaceAll("العلامه", "").trim(),
+                            brand.state.replaceAll('trademark_3'.tr(), "").trim(),
                             style: TextStyle(
                               fontSize: 13,
                               color: Colors.grey.shade600,

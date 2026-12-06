@@ -1,5 +1,6 @@
 // lib/data/Company/models/CompanyDataModel.dart
 import 'package:kyuser/domain/Company/Entities/CompanyEntity.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CompanyDataModel extends CompanyDataEntity {
   const CompanyDataModel({
@@ -33,8 +34,8 @@ class CompanyModel extends CompanyEntity {
     return CompanyModel(
       id: json['id'] as int? ?? 0,
       avatar: json['avatar'] as String?,
-      companyName: (json['company_name'] as String?) ?? 'غير محدد',
-      address: (json['address'] as String?) ?? 'غير محدد',
+      companyName: (json['company_name'] as String?) ?? 'not_specified'.tr(),
+      address: (json['address'] as String?) ?? 'not_specified'.tr(),
     );
   }
 }

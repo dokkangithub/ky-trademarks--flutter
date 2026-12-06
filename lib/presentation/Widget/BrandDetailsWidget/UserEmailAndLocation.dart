@@ -38,7 +38,7 @@ class UserEmailAndLocation extends StatelessWidget {
             ),
 
             Text(
-              model.brandDetails!.brand.country == 0 ? '' : '   ،   ${model.brandDetails!.brand.countryName ?? ''}',
+              model.brandDetails!.brand.country == 0 ? '' : 'text_2'.tr(args: ['${model.brandDetails!.brand.countryName ?? ''}']),
               style:
               Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 14,
                   fontFamily:StringConstant.fontName),

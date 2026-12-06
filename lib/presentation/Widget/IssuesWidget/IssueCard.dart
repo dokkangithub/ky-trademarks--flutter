@@ -142,13 +142,13 @@ class IssueCard extends StatelessWidget {
                     _buildStatItem(
                       Icons.event_note_outlined,
                       '${issue.sessionsCount}',
-                      'جلسات',
+                      'sessions_4'.tr(),
                     ),
                     const SizedBox(width: 12),
                     _buildStatItem(
                       Icons.notifications_outlined,
                       '${issue.remindersCount}',
-                      'تذكيرات',
+                      'reminders_2'.tr(),
                     ),
                   ],
                 ),
@@ -226,7 +226,7 @@ class IssueCard extends StatelessWidget {
   }
 
   String _getTypeText() {
-    return issue.refusedType == 'opposition' ? 'معارضة' : 'عادية';
+    return issue.refusedType == 'opposition' ? 'opposition'.tr() : 'regular'.tr();
   }
 
   String _formatDate(String dateStr) {

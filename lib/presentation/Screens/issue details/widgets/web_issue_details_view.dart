@@ -130,7 +130,7 @@ class WebIssueDetailsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "قضية رقم ${issueDetails.id}",
+                  'case_no'.tr(args: ['${issueDetails.id}']),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontSize: 32,
@@ -161,7 +161,7 @@ class WebIssueDetailsView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  "تاريخ الإنشاء: ${_formatDate(issueDetails.createdAt)}",
+                  'created_on_2'.tr(args: ['${_formatDate(issueDetails.createdAt)}']),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontSize: 16,
@@ -213,7 +213,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "معلومات القضية",
+                'case_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 24,
@@ -232,8 +232,8 @@ class WebIssueDetailsView extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _buildInfoRow("رقم القضية", issueDetails.id.toString()),
-                    _buildInfoRow("نوع القضية",
+                    _buildInfoRow('case_number'.tr(), issueDetails.id.toString()),
+                    _buildInfoRow('case_type'.tr(),
                         _getIssueTypeText(issueDetails.refusedType)),
                   ],
                 ),
@@ -243,9 +243,9 @@ class WebIssueDetailsView extends StatelessWidget {
                 child: Column(
                   children: [
                     _buildInfoRow(
-                        "تاريخ الإنشاء", _formatDate(issueDetails.createdAt)),
+                        'created_on'.tr(), _formatDate(issueDetails.createdAt)),
                     _buildInfoRow(
-                        "آخر تحديث", _formatDate(issueDetails.updatedAt)),
+                        'last_update'.tr(), _formatDate(issueDetails.updatedAt)),
                   ],
                 ),
               ),
@@ -293,7 +293,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "معلومات العلامة التجارية",
+                'trademark_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 24,
@@ -312,11 +312,11 @@ class WebIssueDetailsView extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _buildInfoRow("اسم العلامة", issueDetails.brand.brandName),
+                    _buildInfoRow('trademark_name'.tr(), issueDetails.brand.brandName),
                     if (issueDetails.brand.brandDescription != null &&
                         issueDetails.brand.brandDescription!.isNotEmpty)
                       _buildInfoRow(
-                          "وصف العلامة", issueDetails.brand.brandDescription!),
+                          'trademark_description'.tr(), issueDetails.brand.brandDescription!),
                   ],
                 ),
               ),
@@ -325,11 +325,11 @@ class WebIssueDetailsView extends StatelessWidget {
                 child: Column(
                   children: [
                     _buildInfoRow(
-                        "رقم العلامة", issueDetails.brand.brandNumber),
+                        'brand_number'.tr(), issueDetails.brand.brandNumber),
                     if (issueDetails.brand.brandDetails != null &&
                         issueDetails.brand.brandDetails!.isNotEmpty)
                       _buildInfoRow(
-                          "تفاصيل العلامة", issueDetails.brand.brandDetails!),
+                          'trademark_details'.tr(), issueDetails.brand.brandDetails!),
                   ],
                 ),
               ),
@@ -376,7 +376,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "معلومات العميل",
+                'client_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 20,
@@ -389,12 +389,12 @@ class WebIssueDetailsView extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          _buildInfoRow("الاسم", issueDetails.customer.name),
-          _buildInfoRow("البريد الإلكتروني", issueDetails.customer.email),
-          _buildInfoRow("رقم الهاتف", issueDetails.customer.phone),
+          _buildInfoRow('name_2'.tr(), issueDetails.customer.name),
+          _buildInfoRow('email_2'.tr(), issueDetails.customer.email),
+          _buildInfoRow('phone'.tr(), issueDetails.customer.phone),
           if (issueDetails.customer.address != null &&
               issueDetails.customer.address!.isNotEmpty)
-            _buildInfoRow("العنوان", issueDetails.customer.address!),
+            _buildInfoRow('address_2'.tr(), issueDetails.customer.address!),
 
           const SizedBox(height: 32),
 
@@ -415,7 +415,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "معلومات الشركة",
+                'company_information'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 20,
@@ -428,10 +428,10 @@ class WebIssueDetailsView extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          _buildInfoRow("اسم الشركة", issueDetails.company.companyName),
+          _buildInfoRow('company_name'.tr(), issueDetails.company.companyName),
           if (issueDetails.company.address != null &&
               issueDetails.company.address!.isNotEmpty)
-            _buildInfoRow("عنوان الشركة", issueDetails.company.address!),
+            _buildInfoRow('company_address'.tr(), issueDetails.company.address!),
         ],
       ),
     );
@@ -476,7 +476,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "تفاصيل القضية",
+                'case_details'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 24,
@@ -497,11 +497,11 @@ class WebIssueDetailsView extends StatelessWidget {
                   children: [
                     if (refusedDetails.appealDate != null &&
                         refusedDetails.appealDate!.isNotEmpty)
-                      _buildInfoRow("تاريخ الاستئناف",
+                      _buildInfoRow('appeal_date'.tr(),
                           _formatDate(refusedDetails.appealDate!)),
                     if (refusedDetails.refusedDate != null &&
                         refusedDetails.refusedDate!.isNotEmpty)
-                      _buildInfoRow("تاريخ الرفض",
+                      _buildInfoRow('rejection_date'.tr(),
                           _formatDate(refusedDetails.refusedDate!)),
                   ],
                 ),
@@ -513,7 +513,7 @@ class WebIssueDetailsView extends StatelessWidget {
                     if (refusedDetails.appealNumber != null &&
                         refusedDetails.appealNumber!.isNotEmpty)
                       _buildInfoRow(
-                          "رقم الاستئناف", refusedDetails.appealNumber!),
+                          'appeal_number_2'.tr(), refusedDetails.appealNumber!),
                   ],
                 ),
               ),
@@ -562,7 +562,7 @@ class WebIssueDetailsView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "الإحصائيات",
+                'statistics'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 20,
@@ -582,7 +582,7 @@ class WebIssueDetailsView extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _buildStatCard(
-                      "الجلسات",
+                      'sessions_3'.tr(),
                       statistics.sessionsCount.toString(),
                       Icons.event,
                       Colors.blue,
@@ -591,7 +591,7 @@ class WebIssueDetailsView extends StatelessWidget {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildStatCard(
-                      "التذكيرات",
+                      'reminders'.tr(),
                       statistics.remindersCount.toString(),
                       Icons.notification_important,
                       Colors.orange,
@@ -604,7 +604,7 @@ class WebIssueDetailsView extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _buildStatCard(
-                      "المكتملة",
+                      'completed'.tr(),
                       statistics.completedSessions.toString(),
                       Icons.check_circle,
                       Colors.green,
@@ -613,7 +613,7 @@ class WebIssueDetailsView extends StatelessWidget {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildStatCard(
-                      "المعلقة",
+                      'pending'.tr(),
                       statistics.pendingSessions.toString(),
                       Icons.pending,
                       Colors.red,
@@ -708,9 +708,9 @@ class WebIssueDetailsView extends StatelessWidget {
   String _getIssueTypeText(String refusedType) {
     switch (refusedType.toLowerCase()) {
       case 'normal':
-        return 'قضية عادية';
+        return 'regular_case'.tr();
       case 'opposition':
-        return 'قضية اعتراض';
+        return 'opposition_case'.tr();
       default:
         return refusedType;
     }

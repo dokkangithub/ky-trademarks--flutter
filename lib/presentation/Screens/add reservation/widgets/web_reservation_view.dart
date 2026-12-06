@@ -229,11 +229,11 @@ class WebReservationView extends StatelessWidget {
   Widget _buildFeatures() {
     return Column(
       children: [
-        _buildFeatureItem(Icons.speed, "سريع وآمن"),
+        _buildFeatureItem(Icons.speed, 'fast_and_secure'.tr()),
         const SizedBox(height: 8),
-        _buildFeatureItem(Icons.support_agent, "دعم فني 24/7"),
+        _buildFeatureItem(Icons.support_agent, '24_7_technical_support'.tr()),
         const SizedBox(height: 8),
-        _buildFeatureItem(Icons.verified_user, "موثوق ومضمون"),
+        _buildFeatureItem(Icons.verified_user, 'reliable_and_guaranteed'.tr()),
       ],
     );
   }
@@ -289,7 +289,7 @@ class WebReservationView extends StatelessWidget {
         children: [
           // Form title
           Text(
-            "تفاصيل الحجز",
+            'reservation_details'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               fontSize: 22,
@@ -299,7 +299,7 @@ class WebReservationView extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            "يرجى ملء المعلومات أدناه",
+            'please_fill_in_the_information_below'.tr(),
             style: TextStyle(
               fontFamily: StringConstant.fontName,
               fontSize: 14,
@@ -309,7 +309,7 @@ class WebReservationView extends StatelessWidget {
           const SizedBox(height: 24),
 
           // Personal Information Section
-          _buildSectionTitle("المعلومات الشخصية", Icons.person_outline),
+          _buildSectionTitle('personal_info'.tr(), Icons.person_outline),
           const SizedBox(height: 40),
           
           // Name and Email row
