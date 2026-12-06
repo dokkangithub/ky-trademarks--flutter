@@ -1,4 +1,5 @@
 import 'package:kyuser/domain/Brand/Entities/BrandEntity.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 
 class BrandDataModel extends BrandDataEntity {
@@ -68,7 +69,7 @@ class BrandModel extends BrandEntity {
   factory BrandModel.fromJson(Map<String, dynamic> json) {
     return BrandModel(
       id: json['id'] as int? ?? 0,
-      brandName: (json['brand_name'] as String?) ?? 'غير محدد',
+      brandName: (json['brand_name'] as String?) ?? 'not_specified'.tr(),
       brandNumber: (json['brand_number'] as String?) ?? '',
       currentStatus: json['current_status'] as int? ?? 0,
       newCurrentStatus: (json['new_current'] as String?) ?? '',
@@ -110,7 +111,7 @@ class BrandsUpdateModel extends BrandsUpdates {
     }
     
     return BrandsUpdateModel(
-      brand_name: (json['brand_name'] as String?) ?? 'غير محدد',
+      brand_name: (json['brand_name'] as String?) ?? 'not_specified'.tr(),
       current_status: json['current_status'] as int? ?? 0,
       date: dateString,
       images: _parseImages(json['images']),

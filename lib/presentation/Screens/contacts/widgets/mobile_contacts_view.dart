@@ -259,7 +259,7 @@ class MobileContactsView extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              "فيلا 193 الحي الخامس التجمع الخامس القاهره الجديده",
+              'villa_193_5th_district_fifth_settlement'.tr(),
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                 fontSize: 14,
                 fontFamily: StringConstant.fontName,

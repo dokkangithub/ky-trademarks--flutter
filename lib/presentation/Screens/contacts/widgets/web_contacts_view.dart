@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../resources/Color_Manager.dart';
 import '../../../../resources/StringManager.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class WebContactsView extends StatelessWidget {
   final AnimationController animationController;
@@ -110,7 +111,7 @@ class WebContactsView extends StatelessWidget {
         children: [
           // Section Title
           Text(
-            "طرق التواصل",
+            'contact_methods'.tr(),
             style: TextStyle(
               fontSize: 36,
               fontWeight: FontWeight.w700,
@@ -120,7 +121,7 @@ class WebContactsView extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            "يمكنك التواصل معنا بأي من الطرق التالية",
+            'you_can_reach_us_through_any'.tr(),
             style: TextStyle(
               fontSize: 18,
               color: const Color(0xFF64748B),
@@ -142,42 +143,42 @@ class WebContactsView extends StatelessWidget {
               children: [
                 _buildModernContactCard(
                   icon: Icons.location_on,
-                  title: "العنوان",
-                  content: "فيلا 193 الحي الخامس\nالتجمع الخامس\nالقاهرة الجديدة",
+                  title: 'address_2'.tr(),
+                  content: 'villa_193_5th_district_fifth_settlement_2'.tr(),
                   color: const Color(0xFFEF4444),
                   onTap: () {},
                 ),
                 _buildModernContactCard(
                   icon: Icons.phone,
-                  title: "الهاتف",
+                  title: 'phone_2'.tr(),
                   content: "+201004000856\n+0225608189",
                   color: const Color(0xFF10B981),
                   onTap: () => _launchPhoneCall("+201004000856"),
                 ),
                 _buildModernContactCard(
                   icon: Icons.email,
-                  title: "البريد الإلكتروني",
+                  title: 'email_2'.tr(),
                   content: "info@kytrademarks.com",
                   color: const Color(0xFF3B82F6),
                   onTap: () => _launchURL('mailto:info@kytrademarks.com'),
                 ),
                 _buildModernContactCard(
                   icon: Icons.language,
-                  title: "الموقع الإلكتروني",
+                  title: 'website'.tr(),
                   content: "kytrademarks.com",
                   color: const Color(0xFF8B5CF6),
                   onTap: () => _launchURL('https://kytrademarks.com/'),
                 ),
                 _buildModernContactCard(
                   icon: Icons.access_time,
-                  title: "ساعات العمل",
-                  content: "الأحد - الخميس\n9:00 ص - 6:00 م",
+                  title: 'working_hours'.tr(),
+                  content: 'sunday_thursday_9_00_am_6'.tr(),
                   color: const Color(0xFFF59E0B),
                   onTap: () {},
                 ),
                 _buildModernContactCard(
                   icon: Icons.share,
-                  title: "مواقع التواصل",
+                  title: 'social_media'.tr(),
                   content: "Facebook\nInstagram",
                   color: const Color(0xFFEC4899),
                   onTap: () => _showSocialLinks(context),
@@ -266,7 +267,7 @@ class WebContactsView extends StatelessWidget {
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          "مواقع التواصل الاجتماعي",
+          'social_media_2'.tr(),
           style: TextStyle(
             fontFamily: StringConstant.fontName,
             fontWeight: FontWeight.w700,
@@ -331,7 +332,7 @@ class WebContactsView extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          "© 2024 KY Trademarks. جميع الحقوق محفوظة",
+          '2024_ky_trademarks_all_rights_reserved'.tr(),
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.8),
             fontSize: 14,

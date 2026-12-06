@@ -15,6 +15,7 @@ import 'notification screen/NotificationScreen.dart';
 import 'profile screen/ProfileScreen.dart';
 import 'search screen/SearchScreen.dart';
 import 'contacts/contacts.dart';
+import 'package:kyuser/utilits/language_helper.dart';
 
 class InnerMainTabs extends StatefulWidget {
   const InnerMainTabs({Key? key}) : super(key: key);
@@ -52,42 +53,42 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
   final List<NavTabItem> _navItems = [
     NavTabItem(
       icon: Icons.home,
-      title: 'الرئيسية',
+      title: 'home'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.search,
-      title: 'البحث',
+      title: 'search'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.add_box,
-      title: 'إضافة حجز',
+      title: 'add_reservation'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.person,
-      title: 'الملف الشخصي',
+      title: 'profile_2'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.contact_support,
-      title: 'تواصل معنا',
+      title: 'contact_us'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.chat,
-      title: 'الدعم الفني',
+      title: 'admin_support'.tr(),
       isSpecial: false,
     ),
     NavTabItem(
       icon: Icons.android,
-      title: 'تحميل على الأندرويد',
+      title: 'download_for_android_2'.tr(),
       isSpecial: true,
     ),
     NavTabItem(
       icon: Icons.apple,
-      title: 'تحميل على الآيفون',
+      title: 'download_for_iphone'.tr(),
       isSpecial: true,
     ),
   ];
@@ -109,7 +110,7 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
     if (_navItems.length > 5) {
       _navItems[5] = NavTabItem(
         icon: Icons.chat,
-        title: 'الدعم الفني',
+        title: 'admin_support'.tr(),
         isSpecial: false,
       );
     }
@@ -126,7 +127,7 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
     allScreens = [
       ...mainScreens,
       // Chat screen - user-to-user only
-      ChatScreen(chatId: userId ?? '', userName: 'الدعم الفني'),
+      ChatScreen(chatId: userId ?? '', userName: 'admin_support'.tr()),
       const Contacts(canBack: false),
     ];
 
@@ -149,9 +150,9 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
 
     if (item.isSpecial) {
       // Handle special tabs (download links)
-      if (item.title.contains('أندرويد')) {
+      if (item.icon == Icons.android) {
         launch("https://play.google.com/store/apps/details?id=com.kytrademarks");
-      } else if (item.title.contains('آيفون')) {
+      } else if (item.icon == Icons.apple) {
         launch("https://apps.apple.com/app/id1605389392");
       }
       return;
@@ -268,7 +269,7 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
         onPressed: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => ChatScreen(chatId: userId??'', userName: 'الدعم الفني',))),
+                builder: (_) => ChatScreen(chatId: userId??'', userName: 'admin_support'.tr(),))),
         backgroundColor: Colors.transparent,
         elevation: 0,
         child: Icon(
@@ -312,7 +313,7 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    'KY العلامات التجارية',
+                    'ky_trademarks'.tr(),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -322,6 +323,8 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
                   ),
                 ),
                 const Spacer(),
+                const LanguageSwitchButton(light: true),
+                const SizedBox(width: 12),
                 // User info
                 _buildUserInfo(),
               ],
@@ -424,7 +427,7 @@ class _InnerMainTabsState extends State<InnerMainTabs> with TickerProviderStateM
           Icon(Icons.person, color: Colors.white, size: 20),
           const SizedBox(width: 8),
           Text(
-            globalAccountData.getUsername() ?? 'مستخدم',
+            globalAccountData.getUsername() ?? 'user'.tr(),
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,

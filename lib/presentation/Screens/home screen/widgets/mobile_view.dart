@@ -49,31 +49,31 @@ class BrandStatusHelper {
   static String getStatusText(int status) {
     switch (status) {
       case 1:
-        return 'تحت الفحص الفني';
+        return 'under_technical_examination'.tr();
       case 2:
-        return 'قبول';
+        return 'accept'.tr();
       case 3:
-        return 'رفض';
+        return 'reject'.tr();
       case 4:
-        return 'تظلم';
+        return 'grievance'.tr();
       case 5:
-        return 'قرار لجنه التظلمات';
+        return 'grievance_committee_decision'.tr();
       case 6:
-        return 'مجددة';
+        return 'renewed'.tr();
       case 7:
-        return 'الطعن ضد التظلم';
+        return 'appeal_against_grievance'.tr();
       case 8:
-        return 'قبول مشترط';
+        return 'conditional_acceptance'.tr();
       case 9:
-        return 'تنازل';
+        return 'waiver'.tr();
       case 10:
-        return 'طعن في تسجيل العلامة';
+        return 'appeal_against_trademark_registration'.tr();
       case 11:
-        return 'تقرير';
+        return 'report'.tr();
       case 12:
-        return 'معارضات';
+        return 'oppositions'.tr();
       default:
-        return 'غير محدد';
+        return 'not_specified'.tr();
     }
   }
 
@@ -525,7 +525,7 @@ class MobileHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'اختر الموقع',
+                'choose_location'.tr(),
                 style: TextStyle(
                   color: ColorManager.primary,
                   fontFamily: StringConstant.fontName,
@@ -553,7 +553,7 @@ class MobileHeader extends StatelessWidget {
                 Icon(Icons.all_inclusive,
                     size: 16, color: Colors.blue.shade600),
                 const SizedBox(width: 8),
-                Text('الكل',
+                Text('all'.tr(),
                     style: TextStyle(fontFamily: StringConstant.fontName)),
               ],
             ),
@@ -610,7 +610,7 @@ class MobileHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'اختر الوصف',
+                'choose_description'.tr(),
                 style: TextStyle(
                   color: ColorManager.primary,
                   fontFamily: StringConstant.fontName,
@@ -648,7 +648,7 @@ class MobileHeader extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    description.isEmpty ? 'الكل' : description,
+                    description.isEmpty ? 'all'.tr() : description,
                     style: TextStyle(fontFamily: StringConstant.fontName),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -697,8 +697,8 @@ class MobileHeader extends StatelessWidget {
                 children: [
                   Text(
                     type == ContentType.brands
-                        ? 'العلامات التجارية'
-                        : 'النماذج الصناعية',
+                        ? 'trademarks'.tr()
+                        : 'industrial_designs'.tr(),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -719,7 +719,7 @@ class MobileHeader extends StatelessWidget {
                         Icon(Icons.list, color: Colors.white, size: 14),
                         const SizedBox(width: 4),
                         Text(
-                          'المعروض: ${filteredData.length}',
+                          'showing'.tr(args: ['${filteredData.length}']),
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -772,7 +772,7 @@ class MobileHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'القضايا المسجلة',
+                    'registered_cases'.tr(),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -793,7 +793,7 @@ class MobileHeader extends StatelessWidget {
                         Icon(Icons.gavel, color: Colors.white, size: 14),
                         const SizedBox(width: 4),
                         Text(
-                          'المعروض: ${issuesProvider.allIssues.length}',
+                          'showing'.tr(args: ['${issuesProvider.allIssues.length}']),
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -1293,7 +1293,7 @@ class MobileDownloadButton extends StatelessWidget {
         Expanded(
             child: _downloadButton(
           context: context,
-          label: 'تحميل PDF كامل',
+          label: 'download_full_pdf_2'.tr(),
           icon: Icons.picture_as_pdf_outlined,
           onTap: () {
             final url =
@@ -1314,7 +1314,7 @@ class MobileDownloadButton extends StatelessWidget {
         Expanded(
             child: _downloadButton(
           context: context,
-          label: 'تحميل Excel كامل',
+          label: 'download_full_excel'.tr(),
           icon: Icons.table_view_outlined,
           onTap: () {
             final fileName =
@@ -1536,7 +1536,7 @@ class EnhancedMobileBrandCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'لا توجد صورة',
+            'no_image'.tr(),
             style: TextStyle(
               color: statusColor,
               fontSize: 11,
@@ -1563,7 +1563,7 @@ class EnhancedMobileBrandCard extends StatelessWidget {
               // Brand Name
               Flexible(
                 child: Text(
-                  brand.brandName ?? 'اسم غير محدد',
+                  brand.brandName ?? 'unnamed'.tr(),
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -1586,7 +1586,7 @@ class EnhancedMobileBrandCard extends StatelessWidget {
                   border: Border.all(color: Colors.blue.shade200, width: 0.5),
                 ),
                 child: Text(
-                  '#${brand.brandNumber ?? 'غير محدد'}',
+                  '#${brand.brandNumber ?? 'not_specified'.tr()}',
                   style: TextStyle(
                     color: Colors.blue.shade700,
                     fontSize: 11,
@@ -1610,14 +1610,14 @@ class EnhancedMobileBrandCard extends StatelessWidget {
                 _buildMobileIndicator(
                   icon: brand.country == 0 ? Icons.flag : Icons.public,
                   color: brand.country == 0 ? Colors.green : Colors.orange,
-                  text: brand.country == 0 ? 'مصر' : 'خارجي',
+                  text: brand.country == 0 ? 'egypt'.tr() : 'international'.tr(),
                 ),
                 _buildMobileIndicator(
                   icon: brand.markOrModel == 0
                       ? Icons.verified
                       : Icons.precision_manufacturing,
                   color: brand.markOrModel == 0 ? Colors.purple : Colors.teal,
-                  text: brand.markOrModel == 0 ? 'علامة' : 'نموذج',
+                  text: brand.markOrModel == 0 ? 'trademark'.tr() : 'design'.tr(),
                 ),
               ],
             ),
@@ -1860,7 +1860,7 @@ class BrandUpdateItem extends StatelessWidget {
                                 ),
                           ),
                           Text(
-                            "${s.DateFormat('EEEE').format(DateTime.parse(update.date))} الموافق: ${s.DateFormat('yyyy-MM-dd').format(DateTime.parse(update.date))}",
+                            'text'.tr(args: ['${s.DateFormat('EEEE').format(DateTime.parse(update.date))}', '${s.DateFormat('yyyy-MM-dd').format(DateTime.parse(update.date))}']),
                             style: Theme.of(context)
                                 .textTheme
                                 .displayLarge

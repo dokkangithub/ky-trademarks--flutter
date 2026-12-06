@@ -53,7 +53,7 @@ class GrievanceTeamDecisionWidget extends StatelessWidget {
                                   brandDetailsDataEntity
                                               .AllResult[number].states ==
                                           "قرار لجنه التظلم"
-                                      ? 'قرار لجنة التظلمات'
+                                      ? 'grievance_committee_decision_2'.tr()
                                       : brandDetailsDataEntity
                                           .AllResult[number].states,
                                   brandDetailsDataEntity

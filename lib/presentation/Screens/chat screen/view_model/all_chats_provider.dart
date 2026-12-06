@@ -5,6 +5,7 @@ import 'package:kyuser/utilits/Local_User_Data.dart';
 import '../model/chat_model.dart';
 import '../model/message_model.dart';
 import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 
 class AllChatsViewModel extends ChangeNotifier {
   List<ChatModel> _chats = [];
@@ -78,7 +79,7 @@ class AllChatsViewModel extends ChangeNotifier {
           _chats = [
             ChatModel(
               chatId: userChatId,
-              username: 'الدعم الفني',
+              username: 'admin_support'.tr(),
               lastMessage: data['lastMessage'],
               lastMessageTime: data['lastMessageTime'] != null
                   ? DateTime.fromMillisecondsSinceEpoch(data['lastMessageTime'])
@@ -94,7 +95,7 @@ class AllChatsViewModel extends ChangeNotifier {
           _chats = [
             ChatModel(
               chatId: userChatId,
-              username: 'الدعم الفني',
+              username: 'admin_support'.tr(),
               lastMessage: null,
               lastMessageTime: null,
               isRead: true,
