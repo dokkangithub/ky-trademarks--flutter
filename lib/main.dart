@@ -182,7 +182,9 @@ void main() async {
   await Future.wait([
     // If Firebase can't load (bad network, ad-blocker) still open the app
     // instead of leaving the user on a blank screen.
-    initializeFirebase().then<void>((_) {}).catchError((Object e) {
+    initializeFirebase()
+        .timeout(const Duration(seconds: 8))
+        .then<void>((_) {}).catchError((Object e) {
       debugPrint('Firebase unavailable, continuing without it: $e');
     }),
     EasyLocalization.ensureInitialized(),
