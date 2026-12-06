@@ -180,7 +180,11 @@ void main() async {
   // Run independent startup work in parallel instead of one after another
   // (Firebase, translations and local storage don't depend on each other).
   await Future.wait([
-    initializeFirebase(),
+    // If Firebase can't load (bad network, ad-blocker) still open the app
+    // instead of leaving the user on a blank screen.
+    initializeFirebase().then<void>((_) {}).catchError((Object e) {
+      debugPrint('Firebase unavailable, continuing without it: $e');
+    }),
     EasyLocalization.ensureInitialized(),
     globalAccountData.init(),
   ]);
