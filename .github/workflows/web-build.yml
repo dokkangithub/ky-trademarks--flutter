@@ -2,7 +2,7 @@ name: Build web
 
 on:
   push:
-    branches: [main, perf-and-bilingual]
+    branches: [main, ios-image-saving-and-release-update, web-speed-bilingual]
   workflow_dispatch:
 
 permissions:
