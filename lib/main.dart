@@ -176,11 +176,13 @@ Future<FirebaseApp> initializeFirebase() async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase first
-  await initializeFirebase();
-
-  // Initialize Easy Localization
-  await EasyLocalization.ensureInitialized();
+  // Run independent startup work in parallel instead of one after another
+  // (Firebase, translations and local storage don't depend on each other).
+  await Future.wait([
+    initializeFirebase(),
+    EasyLocalization.ensureInitialized(),
+    globalAccountData.init(),
+  ]);
 
   // Initialize service locator
   Services_locator().init();
@@ -269,16 +271,12 @@ void main() async {
     debugPrint("Skipping FCM token on web - handled by browser");
   }
 
-  // Initialize local user data
-  await globalAccountData.init();
-
   // Override HTTP settings if necessary (only on mobile)
-  print('Bearer ${globalAccountData.getToken()}');
   if (!kIsWeb) {
     HttpOverrides.global = MyHttpOverrides();
   }
 
-  await globalAccountData.setIsAdmin(false);
+  globalAccountData.setIsAdmin(false);
 
   runApp(EasyLocalization(
     supportedLocales: [Locale('en', 'US'), Locale('ar', 'EG')],
