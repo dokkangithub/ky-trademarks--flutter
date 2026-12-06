@@ -32,11 +32,14 @@ jobs:
             --pwa-strategy=none \
             --base-href /
 
+      - name: Replace old service worker with a self-removing one
+        run: cp deploy/flutter_service_worker.js build/web/flutter_service_worker.js
+
       - name: Pre-compress (gzip + brotli) for nginx gzip_static / brotli_static
         run: |
           sudo apt-get install -y brotli >/dev/null
           cd build/web
-          find . -type f \( -name '*.js' -o -name '*.json' -o -name '*.wasm' -o -name '*.html' -o -name '*.ttf' -o -name '*.otf' -o -name '*.css' -o -name '*.svg' -o -name '*.mjs' \) \
+          find . -type f \( -name '*.js' -o -name '*.json' -o -name '*.wasm' -o -name '*.html' -o -name '*.ttf' -o -name '*.otf' -o -name '*.css' -o -name '*.svg' -o -name '*.mjs' \) ! -name 'flutter_service_worker.js' \
             -exec gzip -k -9 -f {} \; -exec brotli -k -q 11 -f {} \;
           du -sh .
           ls -la main.dart.js*
