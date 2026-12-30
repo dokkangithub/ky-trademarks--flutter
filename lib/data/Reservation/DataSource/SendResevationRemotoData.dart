@@ -1,6 +1,7 @@
 import 'package:http/http.dart' as http;
 import 'package:kyuser/network/SuccessResponse.dart';
 import '../../../core/Constant/Api_Constant.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 abstract class BaseSendResevationRemotoData {
   Future<SuccessResponse> sendReservationToRemote(
@@ -16,10 +17,10 @@ class SendReservationToRemoteData extends BaseSendResevationRemotoData {
         "${ApiConstant.baseUrl}${ApiConstant.slug}${ApiConstant.contacts}",),body: json);
 
     if (result.statusCode == 200) {
-      return SuccessResponse(message:"تم تنفيذ طلبك بنجاح");
+      return SuccessResponse(message:'your_request_was_completed_successfully'.tr());
     } else {
 
-      return SuccessResponse(message:"فشل تنفيذ الطلب");
+      return SuccessResponse(message:'request_failed_2'.tr());
 
     }
   }

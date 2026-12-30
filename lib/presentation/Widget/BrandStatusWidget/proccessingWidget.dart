@@ -5,6 +5,7 @@ import 'package:kyuser/presentation/Widget/gallery.dart';
 
 import '../../../resources/Color_Manager.dart';
 import '../../../resources/ImagesConstant.dart';
+import 'package:kyuser/utilits/status_translation.dart';
 
 class proccessingWidget extends StatelessWidget {
   const proccessingWidget({Key? key, required this.data, required this.index})
@@ -47,7 +48,7 @@ class proccessingWidget extends StatelessWidget {
                               padding: const EdgeInsetsDirectional.only(
                                   top: 4, end: 15),
                               child: Text(
-                                data[index].name,
+                                trStatus(data[index].name),
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayLarge

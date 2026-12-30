@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../resources/Color_Manager.dart';
 import '../../../../resources/StringManager.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class MobileInfoView extends StatelessWidget {
   const MobileInfoView({super.key});
@@ -35,7 +36,7 @@ class MobileInfoView extends StatelessWidget {
               delegate: SliverChildListDelegate([
                 _buildMobileInfoCard(
                   context: context,
-                  title: "نـبـذة عنــا",
+                  title: 'about_us_2'.tr(),
                   content: StringConstant.aboutOur,
                   icon: Icons.info_outline,
                   gradientColors: [Colors.blue.shade400, Colors.blue.shade600],
@@ -44,7 +45,7 @@ class MobileInfoView extends StatelessWidget {
                 
                 _buildMobileInfoCard(
                   context: context,
-                  title: "مهمتنــــــا",
+                  title: 'our_mission'.tr(),
                   content: StringConstant.ourRole,
                   icon: Icons.flag_outlined,
                   gradientColors: [Colors.green.shade400, Colors.green.shade600],
@@ -53,7 +54,7 @@ class MobileInfoView extends StatelessWidget {
                 
                 _buildMobileInfoCard(
                   context: context,
-                  title: "رؤيتنـــــــــا",
+                  title: 'our_vision'.tr(),
                   content: StringConstant.ourVision,
                   icon: Icons.visibility_outlined,
                   gradientColors: [Colors.purple.shade400, Colors.purple.shade600],
@@ -114,7 +115,7 @@ class MobileInfoView extends StatelessWidget {
           
           // Title
           Text(
-            "من نحن",
+            'about_us'.tr(),
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontSize: 24,
               color: ColorManager.primary,
@@ -127,7 +128,7 @@ class MobileInfoView extends StatelessWidget {
           
           // Subtitle
           Text(
-            "تعرف على شركتنا ومهمتنا ورؤيتنا",
+            'learn_about_our_company_mission_and'.tr(),
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontSize: 14,
               color: Colors.grey.shade600,

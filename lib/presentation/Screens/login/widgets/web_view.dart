@@ -13,6 +13,7 @@ import '../../payment ways/PaymentWays.dart';
 import '../../info about us/infoAboutUs.dart';
 import '../../HomeScreenSplach.dart';
 import '../../add reservation/AddReservation.dart';
+import 'package:kyuser/utilits/language_helper.dart';
 
 class WebLoginView extends StatefulWidget {
   final TextEditingController emailController;
@@ -42,13 +43,13 @@ class _WebLoginViewState extends State<WebLoginView> with SingleTickerProviderSt
   int _selectedIndex = 0;
 
   final List<String> _menuItems = [
-    'التسجيل',
-    'الحجوزات',
-    'التواصل معنا من خلال موقعنا أو الاتصال بنا',
-    'تقديم طلب الآن',
-    'قم بتقييمنا',
-    'الخدمات التي نقدمها لك',
-    'من نحن وما مهمتنا و رؤيتنا',
+    'registration'.tr(),
+    'reservations'.tr(),
+    'contact_us_through_our_website_or_2'.tr(),
+    'submit_a_request_now_2'.tr(),
+    'rate_us_2'.tr(),
+    'services_we_offer_you_2'.tr(),
+    'about_us_our_mission_and_vision'.tr(),
   ];
 
   // أيقونات العناصر المطابقة للصورة
@@ -111,12 +112,18 @@ class _WebLoginViewState extends State<WebLoginView> with SingleTickerProviderSt
                         height: 35,
                         fit: BoxFit.contain,
                       ),
-                      // Hamburger menu for small screens
-                      IconButton(
-                        icon: const Icon(Icons.menu, color: Colors.white, size: 30),
-                        onPressed: () {
-                          _showMobileMenu(context);
-                        },
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const LanguageSwitchButton(light: true),
+                          // Hamburger menu for small screens
+                          IconButton(
+                            icon: const Icon(Icons.menu, color: Colors.white, size: 30),
+                            onPressed: () {
+                              _showMobileMenu(context);
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   )
@@ -139,6 +146,8 @@ class _WebLoginViewState extends State<WebLoginView> with SingleTickerProviderSt
                           _menuItems.length,
                           (index) => _buildMenuItem(index, isVerySmallScreen),
                         ),
+                        const SizedBox(width: 16),
+                        const LanguageSwitchButton(light: true),
                       ],
                     ),
                   ),

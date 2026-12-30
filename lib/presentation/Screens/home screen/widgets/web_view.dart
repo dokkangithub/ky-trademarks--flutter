@@ -38,31 +38,31 @@ class BrandStatusHelper {
   static String getStatusText(int status) {
     switch (status) {
       case 1:
-        return 'تحت الفحص الفني';
+        return 'under_technical_examination'.tr();
       case 2:
-        return 'قبول';
+        return 'accept'.tr();
       case 3:
-        return 'رفض';
+        return 'reject'.tr();
       case 4:
-        return 'تظلم';
+        return 'grievance'.tr();
       case 5:
-        return 'قرار لجنه التظلمات';
+        return 'grievance_committee_decision'.tr();
       case 6:
-        return 'مجددة';
+        return 'renewed'.tr();
       case 7:
-        return 'الطعن ضد التظلم';
+        return 'appeal_against_grievance'.tr();
       case 8:
-        return 'قبول مشترط';
+        return 'conditional_acceptance'.tr();
       case 9:
-        return 'تنازل';
+        return 'waiver'.tr();
       case 10:
-        return 'طعن في تسجيل العلامة';
+        return 'appeal_against_trademark_registration'.tr();
       case 11:
-        return 'تقرير';
+        return 'report'.tr();
       case 12:
-        return 'معارضات';
+        return 'oppositions'.tr();
       default:
-        return 'غير محدد';
+        return 'not_specified'.tr();
     }
   }
 
@@ -316,7 +316,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'إجمالي العلامات التجارية',
+                'total_trademarks'.tr(),
                 style: TextStyle(
                   color: Colors.grey.shade700,
                   fontSize: isLargeScreen ? 14 : (isTablet ? 13 : 12),
@@ -407,13 +407,13 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
               TextStyle(fontSize: 14, fontFamily: StringConstant.fontName),
               tabs: [
                 Tab(
-                    child: Text('علامات',
+                    child: Text('trademarks_2'.tr(),
                         style: TextStyle(fontFamily: StringConstant.fontName))),
                 Tab(
-                    child: Text('نماذج',
+                    child: Text('designs'.tr(),
                         style: TextStyle(fontFamily: StringConstant.fontName))),
                 Tab(
-                    child: Text('قضايا',
+                    child: Text('cases'.tr(),
                         style: TextStyle(fontFamily: StringConstant.fontName))),
               ],
             ),
@@ -506,13 +506,13 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
             TextStyle(fontSize: 15, fontFamily: StringConstant.fontName),
             tabs: [
               Tab(
-                  child: Text('علامات',
+                  child: Text('trademarks_2'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
               Tab(
-                  child: Text('نماذج',
+                  child: Text('designs'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
               Tab(
-                  child: Text('قضايا',
+                  child: Text('cases'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
             ],
           ),
@@ -595,13 +595,13 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
             TextStyle(fontSize: 12, fontFamily: StringConstant.fontName),
             tabs: [
               Tab(
-                  child: Text('علامات',
+                  child: Text('trademarks_2'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
               Tab(
-                  child: Text('نماذج',
+                  child: Text('designs'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
               Tab(
-                  child: Text('تحديث',
+                  child: Text('updates'.tr(),
                       style: TextStyle(fontFamily: StringConstant.fontName))),
             ],
           ),
@@ -720,7 +720,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'إجمالي العلامات التجارية',
+                        'total_trademarks'.tr(),
                         style: TextStyle(
                           color: Colors.grey.shade700,
                           fontSize: isLarge ? 14 : (isTablet ? 13 : 12),
@@ -781,14 +781,14 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
       alignment: WrapAlignment.center,
       children: [
         _buildEnhancedStatusIndicator(
-            2, statusStats[2] ?? 0, "مقبولة", Colors.green, Icons.check_circle),
-        _buildEnhancedStatusIndicator(1, statusStats[1] ?? 0, "تحت الفحص",
+            2, statusStats[2] ?? 0, 'accepted'.tr(), Colors.green, Icons.check_circle),
+        _buildEnhancedStatusIndicator(1, statusStats[1] ?? 0, 'under_examination'.tr(),
             Colors.orange, Icons.hourglass_empty),
         _buildEnhancedStatusIndicator(
-            3, statusStats[3] ?? 0, "مرفوضة", Colors.red, Icons.cancel),
+            3, statusStats[3] ?? 0, 'rejected'.tr(), Colors.red, Icons.cancel),
         if (statusStats[4] != null && statusStats[4]! > 0)
           _buildEnhancedStatusIndicator(
-              4, statusStats[4]!, "تظلم", Colors.blue, Icons.gavel),
+              4, statusStats[4]!, 'grievance'.tr(), Colors.blue, Icons.gavel),
       ],
     );
   }
@@ -798,17 +798,17 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildEnhancedStatusIndicator(
-            2, statusStats[2] ?? 0, "مقبولة", Colors.green, Icons.check_circle),
+            2, statusStats[2] ?? 0, 'accepted'.tr(), Colors.green, Icons.check_circle),
         _buildVerticalDivider(),
-        _buildEnhancedStatusIndicator(1, statusStats[1] ?? 0, "تحت الفحص",
+        _buildEnhancedStatusIndicator(1, statusStats[1] ?? 0, 'under_examination'.tr(),
             Colors.orange, Icons.hourglass_empty),
         _buildVerticalDivider(),
         _buildEnhancedStatusIndicator(
-            3, statusStats[3] ?? 0, "مرفوضة", Colors.red, Icons.cancel),
+            3, statusStats[3] ?? 0, 'rejected'.tr(), Colors.red, Icons.cancel),
         if (statusStats[4] != null && statusStats[4]! > 0) ...[
           _buildVerticalDivider(),
           _buildEnhancedStatusIndicator(
-              4, statusStats[4]!, "تظلم", Colors.blue, Icons.gavel),
+              4, statusStats[4]!, 'grievance'.tr(), Colors.blue, Icons.gavel),
         ],
       ],
     );
@@ -999,7 +999,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
           ),
           const SizedBox(width: 8),
           Text(
-            'اختر الوصف',
+            'choose_description'.tr(),
             style: TextStyle(
               color: Colors.grey.shade600,
               fontSize: 14,
@@ -1035,7 +1035,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  description.isEmpty ? 'الكل' : description,
+                  description.isEmpty ? 'all'.tr() : description,
                   style: TextStyle(
                     fontSize: 14,
                     fontFamily: StringConstant.fontName,
@@ -1060,7 +1060,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  description.isEmpty ? 'الكل' : description,
+                  description.isEmpty ? 'all'.tr() : description,
                   style: TextStyle(
                     color: ColorManager.primary,
                     fontFamily: StringConstant.fontName,
@@ -1123,7 +1123,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
               ),
               const SizedBox(width: 8),
               Text(
-                'الكل',
+                'all'.tr(),
                 style: TextStyle(
                   fontSize: 14,
                   fontFamily: StringConstant.fontName,
@@ -1180,7 +1180,7 @@ class _WebViewState extends State<WebView> with TickerProviderStateMixin {
         final items = [
           {
             'value': "",
-            'text': 'الكل',
+            'text': 'all'.tr(),
             'icon': Icons.all_inclusive,
             'color': Colors.blue.shade600
           },
@@ -1509,9 +1509,9 @@ class ImprovedBrandDataView extends StatelessWidget {
                   children: [
                     Text(
                       tabType == 'marks'.tr()
-                          ? 'العلامات التجارية'
+                          ? 'trademarks'.tr()
                           : tabType == 'models'.tr()
-                          ? 'النماذج الصناعية'
+                          ? 'industrial_designs'.tr()
                           : tabType,
                       style: TextStyle(
                         fontSize: screenWidth > 1200 ? 24 : 20,
@@ -1522,7 +1522,7 @@ class ImprovedBrandDataView extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'استعراض النتائج المفلترة',
+                      'browse_filtered_results'.tr(),
                       style: TextStyle(
                         fontSize: screenWidth > 1200 ? 14 : 12,
                         color: Colors.grey.shade600,
@@ -1544,7 +1544,7 @@ class ImprovedBrandDataView extends StatelessWidget {
                       Icon(Icons.list, color: Colors.white, size: 16),
                       const SizedBox(width: 6),
                       Text(
-                        'المعروض: ${brands.length}',
+                        'showing'.tr(args: ['${brands.length}']),
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -1646,7 +1646,7 @@ class ImprovedBrandDataView extends StatelessWidget {
                     LoadingWidget(),
                     const SizedBox(height: 12),
                     Text(
-                      'جاري تحميل المزيد...',
+                      'loading_more'.tr(),
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 14,
@@ -1882,7 +1882,7 @@ class ResponsiveBrandCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'لا توجد صورة',
+            'no_image'.tr(),
             style: TextStyle(
               color: statusColor,
               fontSize: 12,
@@ -1934,7 +1934,7 @@ class ResponsiveBrandCard extends StatelessWidget {
             children: [
               // اسم العلامة
               Text(
-                brand.brandName ?? 'اسم غير محدد',
+                brand.brandName ?? 'unnamed'.tr(),
                 style: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.bold,
@@ -1956,7 +1956,7 @@ class ResponsiveBrandCard extends StatelessWidget {
                   border: Border.all(color: Colors.blue.shade200, width: 0.5),
                 ),
                 child: Text(
-                  '#${brand.brandNumber ?? 'غير محدد'}',
+                  '#${brand.brandNumber ?? 'not_specified'.tr()}',
                   style: TextStyle(
                     color: Colors.blue.shade700,
                     fontSize: smallFontSize,
@@ -1981,7 +1981,7 @@ class ResponsiveBrandCard extends StatelessWidget {
                 _buildIndicator(
                   icon: brand.country == 0 ? Icons.flag : Icons.public,
                   color: brand.country == 0 ? Colors.green : Colors.orange,
-                  text: brand.country == 0 ? 'مصر' : 'خارجي',
+                  text: brand.country == 0 ? 'egypt'.tr() : 'international'.tr(),
                   fontSize: smallFontSize,
                 ),
                 _buildIndicator(
@@ -1989,7 +1989,7 @@ class ResponsiveBrandCard extends StatelessWidget {
                       ? Icons.verified
                       : Icons.precision_manufacturing,
                   color: brand.markOrModel == 0 ? Colors.purple : Colors.teal,
-                  text: brand.markOrModel == 0 ? 'علامة' : 'نموذج',
+                  text: brand.markOrModel == 0 ? 'trademark'.tr() : 'design'.tr(),
                   fontSize: smallFontSize,
                 ),
               ],
@@ -2194,7 +2194,7 @@ class WebIssuesDataView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'القضايا المسجلة',
+                      'registered_cases'.tr(),
                       style: TextStyle(
                         fontSize: screenWidth > 1200 ? 24 : 20,
                         fontWeight: FontWeight.bold,
@@ -2204,7 +2204,7 @@ class WebIssuesDataView extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'عرض جميع القضايا المتعلقة بالعلامات التجارية',
+                      'view_all_cases_related_to_your'.tr(),
                       style: TextStyle(
                         fontSize: screenWidth > 1200 ? 14 : 12,
                         color: Colors.grey.shade600,
@@ -2225,7 +2225,7 @@ class WebIssuesDataView extends StatelessWidget {
                       Icon(Icons.gavel, color: Colors.white, size: 16),
                       const SizedBox(width: 6),
                       Text(
-                        'المعروض: ${issues.length}',
+                        'showing'.tr(args: ['${issues.length}']),
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -2315,7 +2315,7 @@ class WebIssuesDataView extends StatelessWidget {
                     LoadingWidget(),
                     const SizedBox(height: 12),
                     Text(
-                      'جاري تحميل المزيد...',
+                      'loading_more'.tr(),
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 14,
@@ -2549,7 +2549,7 @@ class ResponsiveIssueCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              '${issue.sessionsCount} جلسة',
+              'sessions_2'.tr(args: ['${issue.sessionsCount}']),
               style: TextStyle(
                 color: Colors.white,
                 fontSize: screenWidth > 1200 ? 12 : 11,
@@ -2752,7 +2752,7 @@ class WebBrandUpdateCard extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.bottomLeft,
                         child: Text(
-                          "تحديث: ${update.date?.toString().split(' ')[0] ?? 'غير محدد'}",
+                          'updated'.tr(args: ['${update.date?.toString().split(' ')[0] ?? 'not_specified'.tr()}']),
                           style: TextStyle(
                             color: Colors.grey.shade600,
                             fontSize: isMobile ? 10 : (isLargeScreen ? 11 : 10),

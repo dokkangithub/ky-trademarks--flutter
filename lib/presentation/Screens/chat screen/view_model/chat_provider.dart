@@ -391,7 +391,7 @@ class ChatViewModel extends ChangeNotifier {
       case MessageType.file:
         return '📎 ${'file'.tr()}';
       default:
-        return 'رسالة';
+        return 'message'.tr();
     }
   }
 

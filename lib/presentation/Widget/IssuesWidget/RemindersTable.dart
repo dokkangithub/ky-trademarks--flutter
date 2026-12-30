@@ -4,6 +4,7 @@ import 'package:kyuser/domain/Issues/Entities/IssuesEntity.dart';
 import 'package:kyuser/resources/Color_Manager.dart';
 import 'package:kyuser/resources/StringManager.dart';
 import 'package:kyuser/utilits/reminders_excel_exporter.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class RemindersTable extends StatefulWidget {
   final IssueDetailsEntity issue;
@@ -23,13 +24,13 @@ class _RemindersTableState extends State<RemindersTable> {
       final saved = await RemindersExcelExporter.export(issue: widget.issue);
       if (!mounted || !saved) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تم حفظ ملف التذكيرات بنجاح')),
+        SnackBar(content: Text('reminders_file_saved_successfully'.tr())),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('تعذر حفظ ملف التذكيرات'),
+        SnackBar(
+          content: Text('couldnt_save_the_reminders_file'.tr()),
           backgroundColor: Colors.red,
         ),
       );
@@ -66,7 +67,7 @@ class _RemindersTableState extends State<RemindersTable> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'التذكيرات',
+                  'reminders'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     fontSize: 20,
@@ -84,13 +85,13 @@ class _RemindersTableState extends State<RemindersTable> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.download_outlined),
-                  label: const Text('تحميل Excel'),
+                  label: Text('download_excel'.tr()),
                 ),
             ],
           ),
           const SizedBox(height: 18),
           if (reminders.isEmpty)
-            const Center(child: Text('لا توجد تذكيرات لهذه القضية'))
+            Center(child: Text('no_reminders_for_this_case'.tr()))
           else
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -98,12 +99,12 @@ class _RemindersTableState extends State<RemindersTable> {
                 headingRowColor: WidgetStatePropertyAll(
                   ColorManager.primary.withValues(alpha: .08),
                 ),
-                columns: const [
-                  DataColumn(label: Text('العنوان')),
-                  DataColumn(label: Text('التفاصيل')),
-                  DataColumn(label: Text('الموعد')),
-                  DataColumn(label: Text('الحالة')),
-                  DataColumn(label: Text('قنوات الإرسال')),
+                columns: [
+                  DataColumn(label: Text('reminder_title'.tr())),
+                  DataColumn(label: Text('details'.tr())),
+                  DataColumn(label: Text('date'.tr())),
+                  DataColumn(label: Text('status'.tr())),
+                  DataColumn(label: Text('channels'.tr())),
                 ],
                 rows: reminders.map(_row).toList(),
               ),
@@ -115,11 +116,11 @@ class _RemindersTableState extends State<RemindersTable> {
 
   DataRow _row(ReminderEntity reminder) {
     final channels = <String>[
-      if (reminder.emailEnabled) 'الإيميل',
-      if (reminder.notificationEnabled) 'التطبيق',
+      if (reminder.emailEnabled) 'email_3'.tr(),
+      if (reminder.notificationEnabled) 'app'.tr(),
     ].join(' + ');
     return DataRow(cells: [
-      DataCell(Text(reminder.title.isEmpty ? 'تذكير' : reminder.title)),
+      DataCell(Text(reminder.title.isEmpty ? 'reminder'.tr() : reminder.title)),
       DataCell(SizedBox(
         width: 220,
         child: Text(reminder.description.isEmpty ? '—' : reminder.description),
@@ -141,6 +142,6 @@ class _RemindersTableState extends State<RemindersTable> {
 
   String _derivedStatus(ReminderEntity reminder) {
     final date = DateTime.tryParse(reminder.reminderAt);
-    return date != null && date.isBefore(DateTime.now()) ? 'تم الموعد' : 'قادم';
+    return date != null && date.isBefore(DateTime.now()) ? 'done'.tr() : 'upcoming'.tr();
   }
 }

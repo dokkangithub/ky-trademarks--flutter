@@ -14,6 +14,7 @@ import 'add reservation/AddReservation.dart';
 import 'HomeScreenSplach.dart';
 import 'contacts/contacts.dart';
 import 'info about us/infoAboutUs.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class OuterMainTabs extends StatefulWidget {
   const OuterMainTabs({super.key});
@@ -27,7 +28,7 @@ class _OuterMainTabsState extends State<OuterMainTabs> {
   bool open = false;
 
   List<IconData> iconList = [IconlyBroken.profile, IconlyBroken.document];
-  List<String> iconLabels = ['التسجيل', 'الحجوزات'];
+  List<String> iconLabels = ['registration'.tr(), 'reservations'.tr()];
   List<Widget> mainScreens = [
     const LoginScreen(),
     const AddReservation(),
@@ -36,27 +37,27 @@ class _OuterMainTabsState extends State<OuterMainTabs> {
   List<SpeedDialMenuData> speedDialMenuItems = [
     SpeedDialMenuData(
       icon: IconlyBroken.info_square,
-      label: 'من نحن وما مهمتنا و رؤيتنا',
+      label: 'about_us_our_mission_and_vision'.tr(),
       widget: InfoUs(),
     ),
     SpeedDialMenuData(
       icon: IconlyBroken.calling,
-      label: 'التواصل معنا من خلال موقعنا او الاتصال بنا',
+      label: 'contact_us_through_our_website_or'.tr(),
       widget: Contacts(canBack: false,),
     ),
     SpeedDialMenuData(
       icon: IconlyBroken.document,
-      label: 'تقديم طلب الان',
+      label: 'submit_a_request_now'.tr(),
       widget: AddRequest(canBack: false,),
     ),
     SpeedDialMenuData(
       icon: IconlyBroken.star,
-      label: 'قم بتقييمنا',
+      label: 'rate_us_2'.tr(),
       isExternalLink: true,
     ),
     SpeedDialMenuData(
       icon: IconlyBroken.buy,
-      label: 'الخدمات التى نقدمها لك',
+      label: 'services_we_offer_you'.tr(),
       widget: HomeScreenSplach(),
     ),
   ];

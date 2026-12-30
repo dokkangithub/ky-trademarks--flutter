@@ -9,6 +9,7 @@ import 'package:kyuser/presentation/Controllar/LoginProvider.dart';
 
 import '../../add request/AddRequest.dart';
 import '../../payment ways/PaymentWays.dart';
+import 'package:kyuser/utilits/language_helper.dart';
 
 class MobileLoginView extends StatefulWidget {
   final TextEditingController emailController;
@@ -112,6 +113,11 @@ class _MobileLoginViewState extends State<MobileLoginView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
+      floatingActionButton: const Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: LanguageSwitchButton(light: true),
+      ),
       body: Container(
         height: MediaQuery.of(context).size.height,
         decoration: BoxDecoration(
@@ -229,7 +235,7 @@ class _MobileLoginViewState extends State<MobileLoginView>
                   ),
                 ),
                 child: Text(
-                  'مرحباً بك في منصة العلامات التجارية',
+                  'welcome_to_the_trademarks_platform'.tr(),
                   style: TextStyle(
                     fontSize: 16.0,
                     fontWeight: FontWeight.w500,

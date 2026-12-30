@@ -1,0 +1,64 @@
+name: Build web
+
+on:
+  push:
+    branches: [main, ios-image-saving-and-release-update, web-speed-bilingual]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.3
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Check translation keys
+        run: python3 tool/check_translations.py
+
+      - name: Build (release)
+        run: |
+          flutter build web --release \
+            --no-source-maps \
+            --pwa-strategy=none \
+            --base-href /
+
+      - name: Replace old service worker with a self-removing one
+        run: cp deploy/flutter_service_worker.js build/web/flutter_service_worker.js
+
+      - name: Pre-compress (gzip + brotli) for nginx gzip_static / brotli_static
+        run: |
+          sudo apt-get install -y brotli >/dev/null
+          cd build/web
+          find . -type f \( -name '*.js' -o -name '*.json' -o -name '*.wasm' -o -name '*.html' -o -name '*.ttf' -o -name '*.otf' -o -name '*.css' -o -name '*.svg' -o -name '*.mjs' \) ! -name 'flutter_service_worker.js' \
+            -exec gzip -k -9 -f {} \; -exec brotli -k -q 11 -f {} \;
+          du -sh .
+          ls -la main.dart.js*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ky-clientarea-web
+          path: build/web
+          retention-days: 30
+
+      # Ready-to-upload copy of the site on the `web-release` branch
+      # (GitHub -> branch web-release -> Code -> Download ZIP).
+      - name: Publish build to web-release branch
+        if: github.event_name != 'pull_request'
+        run: |
+          cd build/web
+          git init -q -b web-release
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Web build from ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" web-release

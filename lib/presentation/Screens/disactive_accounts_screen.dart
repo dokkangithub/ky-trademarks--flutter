@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 
 class InactiveAccountScreen extends StatelessWidget {
   const InactiveAccountScreen({Key? key}) : super(key: key);
@@ -23,8 +24,8 @@ class InactiveAccountScreen extends StatelessWidget {
 
   void _launchEmail(String email) async {
     // Email subject and body in Arabic
-    String subject = 'طلب إنشاء حساب جديد - Ky Trademarks';
-    String body = 'مرحباً،\n\nمن فضلك أريد إنشاء حساب جديد في تطبيق Ky Trademarks وأحتاج مساعدة في تفعيل الحساب.\n\nشكراً لكم';
+    String subject = 'new_account_request_ky_trademarks'.tr();
+    String body = 'hello_i_would_like_to_create'.tr();
 
     // Try simple mailto scheme first
     try {
@@ -61,7 +62,7 @@ class InactiveAccountScreen extends StatelessWidget {
     String cleanPhone = phone.replaceAll('+', '').replaceAll(' ', '').replaceAll('-', '');
 
     // Message text in Arabic
-    String message = 'مرحباً، من فضلك أحتاج مساعدة في تفعيل الحساب';
+    String message = 'hello_i_need_help_activating_my'.tr();
     String encodedMessage = Uri.encodeComponent(message);
 
     // First, try the direct WhatsApp scheme
@@ -91,12 +92,12 @@ class InactiveAccountScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('واتساب غير متوفر'),
-          content: Text('لا يمكن فتح واتساب. يمكنك نسخ الرقم والتواصل يدوياً:\n$phone'),
+          title: Text('whatsapp_unavailable'.tr()),
+          content: Text('whatsapp_could_not_be_opened_you'.tr(args: ['${phone}'])),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('موافق'),
+              child: Text('ok'.tr()),
             ),
           ],
         );
@@ -154,7 +155,7 @@ class InactiveAccountScreen extends StatelessWidget {
                   Icon(Icons.lock_outline, size: 80, color: primary),
                   const SizedBox(height: 24),
                   Text(
-                    'حسابك غير مفعل',
+                    'your_account_is_not_activated'.tr(),
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -162,8 +163,8 @@ class InactiveAccountScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'برجاء التواصل مع الدعم الفني لتفعيل حسابك',
+                  Text(
+                    'please_contact_technical_support_to_activate'.tr(),
                     style: TextStyle(fontSize: 16),
                     textAlign: TextAlign.center,
                   ),
@@ -193,7 +194,7 @@ class InactiveAccountScreen extends StatelessWidget {
                   // WhatsApp
                   buildContactItem(
                     icon: Icons.chat,
-                    label: '+201118125550 (واتساب)',
+                    label: '201118125550_whatsapp'.tr(),
                     onTap: () => _launchWhatsApp(context, '+201118125550'),
                   ),
                 ],

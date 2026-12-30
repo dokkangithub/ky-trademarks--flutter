@@ -164,9 +164,13 @@ class _MyAppState extends State<MyApp> {
   }
   String token="";
   getToken() async {
-    token = (await FirebaseMessaging.instance.getToken())!;
-      LoginScreen.token=await  FirebaseMessaging.instance.getToken();
-      print("TOKEN"+token);
+    try {
+      final t = await FirebaseMessaging.instance.getToken();
+      token = t ?? "";
+      LoginScreen.token = t;
+    } catch (e) {
+      debugPrint("FCM getToken failed: $e");
+    }
   }
   @override
   Widget build(BuildContext context) {

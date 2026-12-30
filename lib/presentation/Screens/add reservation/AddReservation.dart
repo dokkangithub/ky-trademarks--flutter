@@ -179,7 +179,7 @@ class _AddReservationState extends State<AddReservation> {
               ),
               const SizedBox(height: 30),
               Text(
-                "تم اضافة الحجز بنجاح",
+                'reservation_added_successfully'.tr(),
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontFamily: StringConstant.fontName,
                 ),

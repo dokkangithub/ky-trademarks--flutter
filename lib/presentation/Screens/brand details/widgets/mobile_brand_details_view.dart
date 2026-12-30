@@ -299,7 +299,7 @@ class MobileBrandDetailsView extends StatelessWidget {
                 Icon(Icons.info_outline, color: Colors.white, size: 22),
                 const SizedBox(width: 10),
                 Text(
-                  "تفاصيل العلامه".tr(),
+                  'brand_details'.tr().tr(),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -509,8 +509,8 @@ class MobileBrandDetailsView extends StatelessWidget {
             : "category_details".tr(),
         model.brandDetails!.brand.brandDetails.replaceAll('<br>', '') ?? '',
       ],
-      ['اسم مقدم الطلب', model.brandDetails!.brand.applicant ?? ''],
-      ['عنوان مقدم الطلب', model.brandDetails!.brand.customerAddress ?? ''],
+      ['applicant_name'.tr(), model.brandDetails!.brand.applicant ?? ''],
+      ['applicant_address'.tr(), model.brandDetails!.brand.customerAddress ?? ''],
       ["customer_name".tr(), model.brandDetails!.brand.customerName ?? ''],
       ["order_date".tr(), model.brandDetails!.brand.applicationDate ?? ''],
       ["notes".tr(), model.brandDetails!.brand.notes ?? ''],
@@ -554,10 +554,10 @@ class MobileBrandDetailsView extends StatelessWidget {
   }
 
   Widget _buildStatusWidget(BuildContext context, dynamic data, int index) {
-    if (data.name == StringConstant.processing) {
+    if (data.name == 'تحت الفحص الفني') {
       return proccessingWidget(data: [data], index: 0);
     }
-    if (data.name == StringConstant.accept) {
+    if (data.name == 'قبول') {
       return AcceptWidget(brandDetailsDataEntity: data);
     }
     if (data.states == "الرفض") {
@@ -578,10 +578,10 @@ class MobileBrandDetailsView extends StatelessWidget {
     if (data.states == "قبول مشترط") {
       return ConditionalAcceptanceWidget(brandDetailsDataEntity: model.brandDetails!, number: index);
     }
-    if (data.states == StringConstant.giveUp) {
+    if (data.states == 'تنازل') {
       return GiveUpWidget(brandDetailsDataEntity: model.brandDetails!, number: index);
     }
-    if (data.states == StringConstant.appealBrandRegistration) {
+    if (data.states == 'الطعن في تسجيل العلامه') {
       return AppealBrandRegistration(brandDetailsDataEntity: model.brandDetails!, number: index);
     }
     return const SizedBox.shrink();

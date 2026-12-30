@@ -1,34 +1,35 @@
+import 'package:easy_localization/easy_localization.dart';
 class StringConstant {
   static String errorInternetNotAvailable = 'Your internet is not working';
-  static String signIn = 'قم بتسجيل الدخول بواسطة Email';
-  static String signInAccount = "قم بأدخال بيانات حسابك في Ky !";
+  static String get signIn =>'login_by_email'.tr();
+  static String get signInAccount =>'login_data_account'.tr();
   static String appNAme = 'KyTradeMarks';
-  static String countineWith = ' : أو يمكنك التسجيل بواسطة';
-  static String donnotHaveAccount = '! بادخال الرقم سيتم تحويلك لانشاء حساب ان لم يكن لديك حساب';
-  static String terms = 'بأنشاء حساب خاص بك  فانت توافق علي سياسات الشروط والخصوصية الخاصة بنا';
-  static String yourAllBrand = 'جميع العلامات والنماذج الخاصة بك';
-  static String notes = "ملحوظة !";
+  static String get countineWith =>'or_you_can_sign_up_with'.tr();
+  static String get donnotHaveAccount =>'entering_your_number_will_take_you'.tr();
+  static String get terms =>'by_creating_an_account_you_agree'.tr();
+  static String get yourAllBrand =>'all_your_trademarks_and_designs'.tr();
+  static String get notes =>'note_2'.tr();
   static String fontName = 'Shahid';
-  static String logoutCaught = 'هل انت متأكد من عملية تسجيل الخروج ؟ يمكنك دائما تسجيل الدخول مرة أخري..';
-  static String noDataFound = 'عفوا.. لا توجد بيانات بعد';
-  static String allStatus = "جميع الحالات";
-  static String dropDownReject = "الرفض";
-  static String dropDownAccept = "قبول";
-  static String accept="قبول";
-  static String processing="تحت الفحص الفني";
-  static String reject="الرفض";
-  static String grievanceTeamDecision="قرار لجنه التظلم";
-  static String renovations="تجديدات";
-  static String objectionInGrievance="الطعن ف التظلم";
-  static String brands="العلامات";
-  static String models="النماذج";
-  static String acceptBut=" قبول مشترط";
-  static String giveUp="تنازل";
-  static String appealBrandRegistration ="الطعن في تسجيل العلامه";
-  static String grievance="تظلم";
-  static String services="الخدمات";
-  static String inEgypt="داخل مصر";
-  static String outsideEgypt="خارج مصر";
+  static String get logoutCaught =>'logoutCaught'.tr();
+  static String get noDataFound =>'sorry_no_data_yet'.tr();
+  static String get allStatus =>'all_statuses'.tr();
+  static String get dropDownReject =>'rejection'.tr();
+  static String get dropDownAccept =>'accept'.tr();
+  static String get accept =>'accept'.tr();
+  static String get processing =>'under_technical_examination'.tr();
+  static String get reject =>'rejection'.tr();
+  static String get grievanceTeamDecision =>'grievance_committee_decision_3'.tr();
+  static String get renovations =>'renewals'.tr();
+  static String get objectionInGrievance =>'appeal_in_grievance'.tr();
+  static String get brands =>'trademarks_3'.tr();
+  static String get models =>'designs_2'.tr();
+  static String get acceptBut =>'conditional_acceptance_2'.tr();
+  static String get giveUp =>'waiver'.tr();
+  static String get appealBrandRegistration =>'appeal_against_trademark_registration_2'.tr();
+  static String get grievance =>'grievance'.tr();
+  static String get services =>'services'.tr();
+  static String get inEgypt =>'in_egypt'.tr();
+  static String get outsideEgypt =>'out_egypt'.tr();
 
 
 
@@ -40,32 +41,29 @@ class StringConstant {
 
 
   /// Who is Our
-  static String aboutOur="نحن KY Trademarks واحدة من أبرز شركات الملكية الفكرية، داخل مصر وخارجها.نحن نقدم جميع خدمات حماية حقوق الملكية الفكرية العالمية، وتسجيل اسم المجال، ومراقبة الانتهاك، والتمثيل القانوني في المنطقة العربية من خلال مكاتبنا التشغيلية المجهزة بالكامل والتي تغطي دول الشرق الأوسط وتعمل تحت الإشراف والتنسيق لمكتبنا الرئيسي في مصر";
-  static String ourVision=
-      "نعـمل دائمًا على التـطوير من خدماتـنا داخل مصر وخارجـها، لتـكون شركة KY Trademarks من الشركات الرائدة في مجال تسجيل العلامات التجارية وحماية الملكية الفكرية وبـراءات الأختراع وتسجيل وحمايةالتصميمات الصناعية. وأن يكون لدى جمـيع الشركات علامة";
-  static String ourRole=
-      " أن نقدم لعملائنا خدمات قانونية متكاملة في جميع ما يخص تسجيل العلامات التجارية وحماية الملكية الفكرية وبراءات الإختراع وتسجيل وحماية التصميمات الصناعية.• نشر ثقافة توثيق وتسجيل العلامات التجارية والملكية الفكرية والقضايا الشائعة المتعلقة بحماية العلامة التجارية. تمكين عملائنا من الحفاظ على ملكية العلامة التجارية الخاصة بهم وحل النزاعات القضائية الخاصة بالعلامات التجارية والملكية الفكرية. تقديم الإستشارات القانونية وحماية عملائنا من جميع أشكال الانتهاك والتزوير.";
+  static String get aboutOur =>'we_at_ky_trademarks_are_one'.tr();
+  static String get ourVision =>'we_constantly_develop_our_services_in'.tr();
+  static String get ourRole =>'to_provide_our_clients_with_complete'.tr();
 
 
 
   /// CELL GRID VIEW
-  static String RegisterAndProductMarkData = "لأن خبرتنا في مجال تسجيل العلامات التجارية لأكثر من 5 سنوات، سنساعدك في تسجيل علامتك التجارية بسهولة وبدون رفضها، بداية من الفحص المبدئي إلى شهادة التسجيل.";
-  static String IntellEctualPropertyProtectionData= "العمل على حماية الملكية الفكرية لكل من اصحاب النظريات العلمية، الرياضية، الادبية، العمارة، النحت، الأغاني والألحان";
-  static String industrialDesignsData="حماية التصميمات الصناعية تنصب على الشكل الخارجي للتصميم فقط دون النظر إلى الوظيفة النفعية له، ونسجلها من خلال نخبة من خبرائنا من المستشارين والمتخصيصن.";
-  static String EstablishmentOfLegalCompaniesData= "لجميع أصحاب الشركات الجديده التي تريد تسجيل وترخيص الشركة والحصول على السجل التجاري والبطاقة الضريبية في اسرع وقت ممكن وبدون مجهود.";
-  static String PatentsAndApplicationsData=
-      "تسجيل براءة الاختراع وتطبيقات الهواتف قبل أن يتم تقليدها أو تنفيذها، فعدم وجود براءة اختراع يجعلها أكثر ُعرضة للسرقة.";
+  static String get RegisterAndProductMarkData =>'with_more_than_5_years_of'.tr();
+  static String get IntellEctualPropertyProtectionData =>'protecting_the_intellectual_property_of_authors'.tr();
+  static String get industrialDesignsData =>'industrial_design_protection_covers_only_the'.tr();
+  static String get EstablishmentOfLegalCompaniesData =>'for_all_new_business_owners_who'.tr();
+  static String get PatentsAndApplicationsData =>'register_your_patent_and_mobile_apps'.tr();
 
 
 
 
 
-  static String IntellEctualPropertyProtection= "حماية الملكية\n الفكرية";
-  static String RegisterAndProductMark="تسجيل وحماية العلامات التجارية";
-  static String PatentsAndApplications="براءات الاختراع وتطبيقات الهواتف";
-  static String industrialDesigns="التصميمات الصناعية";
-  static String EstablishmentOfLegalCompanies="تأسيس الشركات القانونية";
-  static String SuccessPartners="شركاء النجاح";
+  static String get IntellEctualPropertyProtection =>'intellectual_property_protection'.tr();
+  static String get RegisterAndProductMark =>'trademark_registration_protection'.tr();
+  static String get PatentsAndApplications =>'patents_mobile_apps'.tr();
+  static String get industrialDesigns =>'industrial_designs_2'.tr();
+  static String get EstablishmentOfLegalCompanies =>'company_formation'.tr();
+  static String get SuccessPartners =>'success_partner'.tr();
 
 
 

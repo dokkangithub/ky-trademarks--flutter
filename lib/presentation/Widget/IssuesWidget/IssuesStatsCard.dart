@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../domain/Issues/Entities/IssuesEntity.dart';
 import '../../../resources/StringManager.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class IssuesStatsCard extends StatelessWidget {
   final IssuesSummaryEntity? summary;
@@ -48,7 +49,7 @@ class IssuesStatsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'لا توجد قضايا',
+                  'no_issues'.tr(),
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontFamily: StringConstant.fontName,
@@ -92,7 +93,7 @@ class IssuesStatsCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        'القضايا',
+                        'issues'.tr(),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -118,21 +119,21 @@ class IssuesStatsCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _buildStatItem(
-                    'الإجمالي',
+                    'total_2'.tr(),
                     summary!.statistics.totalIssues.toString(),
                     Colors.blue.shade600,
                     Icons.assessment,
                   ),
                   _buildVerticalDivider(),
                   _buildStatItem(
-                    'عادية',
+                    'regular'.tr(),
                     summary!.statistics.normalIssues.toString(),
                     Colors.orange.shade600,
                     Icons.assignment,
                   ),
                   _buildVerticalDivider(),
                   _buildStatItem(
-                    'معارضات',
+                    'oppositions'.tr(),
                     summary!.statistics.oppositionIssues.toString(),
                     Colors.red.shade600,
                     Icons.gavel,

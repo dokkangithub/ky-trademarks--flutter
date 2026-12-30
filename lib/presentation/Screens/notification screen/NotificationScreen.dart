@@ -115,7 +115,7 @@ class _NotificationState extends State<NotificationScreen> {
                   ElevatedButton.icon(
                     onPressed: model.getUserNotification,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('إعادة المحاولة'),
+                    label: Text('try_again'.tr()),
                   ),
                 ],
               ),

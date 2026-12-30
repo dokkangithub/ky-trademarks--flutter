@@ -140,7 +140,7 @@ class _WebSearchViewState extends State<WebSearchView> {
         children: [
           // Title
           Text(
-            "البحث المتقدم",
+            'advanced_search'.tr(),
             style: TextStyle(
               fontSize: _getTitleFontSize(),
               fontWeight: FontWeight.w700,
@@ -208,7 +208,7 @@ class _WebSearchViewState extends State<WebSearchView> {
               children: [
                 Icon(Icons.business_center, size: 20),
                 const SizedBox(width: 8),
-                Text("العلامات التجارية"),
+                Text('trademarks'.tr()),
               ],
             ),
           ),
@@ -218,7 +218,7 @@ class _WebSearchViewState extends State<WebSearchView> {
               children: [
                 Icon(Icons.gavel, size: 20),
                 const SizedBox(width: 8),
-                Text("القضايا"),
+                Text('issues'.tr()),
               ],
             ),
           ),
@@ -271,8 +271,8 @@ class _WebSearchViewState extends State<WebSearchView> {
               ),
               decoration: InputDecoration(
                 hintText: widget.currentSearchType == 0 
-                    ? "ابحث عن اسم العلامة التجارية..."
-                    : "ابحث في القضايا...",
+                    ? 'search_for_a_trademark_name'.tr()
+                    : 'search_cases'.tr(),
                 hintStyle: TextStyle(
                   color: Colors.grey.shade500,
                   fontSize: 16,
@@ -317,7 +317,7 @@ class _WebSearchViewState extends State<WebSearchView> {
                           Icon(Icons.info_outline, color: Colors.white),
                           const SizedBox(width: 8),
                           Text(
-                            'اضغط على زر البحث للحصول على النتائج',
+                            'press_the_search_button_to_get'.tr(),
                             style: TextStyle(
                               fontFamily: StringConstant.fontName,
                               fontWeight: FontWeight.w600,
@@ -381,7 +381,7 @@ class _WebSearchViewState extends State<WebSearchView> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    "بحث",
+                    'search_2'.tr(),
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
@@ -453,7 +453,7 @@ class _WebSearchViewState extends State<WebSearchView> {
             ),
             const SizedBox(height: 30),
             Text(
-              "ابدأ البحث",
+              'start_searching'.tr(),
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -463,7 +463,7 @@ class _WebSearchViewState extends State<WebSearchView> {
             ),
             const SizedBox(height: 12),
             Text(
-              "ابحث عن العلامات التجارية باستخدام اسم العلامة أو رقم التسجيل",
+              'search_trademarks_by_trademark_name_or'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
@@ -555,7 +555,7 @@ class _WebSearchViewState extends State<WebSearchView> {
               ),
               const SizedBox(width: 20),
               Text(
-                "جاري البحث...",
+                'searching'.tr(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -660,7 +660,7 @@ class _WebSearchViewState extends State<WebSearchView> {
           ),
           const SizedBox(height: 24),
           Text(
-            "حدث خطأ في البحث",
+            'an_error_occurred_while_searching'.tr(),
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -670,7 +670,7 @@ class _WebSearchViewState extends State<WebSearchView> {
           ),
           const SizedBox(height: 8),
           Text(
-            "يرجى المحاولة مرة أخرى أو التحقق من اتصال الإنترنت",
+            'please_try_again_or_check_your'.tr(),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -705,7 +705,7 @@ class _WebSearchViewState extends State<WebSearchView> {
           NoDataFound(),
           const SizedBox(height: 24),
           Text(
-            "لا توجد نتائج",
+            'no_results'.tr(),
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -715,7 +715,7 @@ class _WebSearchViewState extends State<WebSearchView> {
           ),
           const SizedBox(height: 8),
           Text(
-            "جرب البحث بكلمات مختلفة أو تأكد من كتابة اسم العلامة التجارية بشكل صحيح",
+            'try_different_words_or_make_sure'.tr(),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -803,7 +803,7 @@ class _WebSearchViewState extends State<WebSearchView> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "جاري تحميل المزيد من النتائج...",
+                    'loading_more_results'.tr(),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -841,7 +841,7 @@ class _WebSearchViewState extends State<WebSearchView> {
               Icon(Icons.gavel, color: ColorManager.primary, size: 24),
               const SizedBox(width: 12),
               Text(
-                "نتائج البحث في القضايا",
+                'case_search_results'.tr(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -857,7 +857,7 @@ class _WebSearchViewState extends State<WebSearchView> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  "إجمالي: ${model.totalResults}",
+                  'total'.tr(args: ['${model.totalResults}']),
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
@@ -942,7 +942,7 @@ class _WebSearchViewState extends State<WebSearchView> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "جاري تحميل المزيد من النتائج...",
+                    'loading_more_results'.tr(),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -1027,7 +1027,7 @@ class _WebSearchViewState extends State<WebSearchView> {
             ),
             SizedBox(height: screenWidth > 1200 ? 16 : 12),
             Text(
-              "تحميل المزيد...",
+              'load_more'.tr(),
               style: TextStyle(
                 fontSize: screenWidth > 1200 ? 14 : 13,
                 fontWeight: FontWeight.w500,
@@ -1063,7 +1063,7 @@ class _WebSearchViewState extends State<WebSearchView> {
             ),
             const SizedBox(height: 12),
             Text(
-              "تحميل المزيد...",
+              'load_more'.tr(),
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -1263,7 +1263,7 @@ class SearchBrandCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'لا توجد صورة',
+            'no_image'.tr(),
             style: TextStyle(
               color: statusColor,
               fontSize: 12,
@@ -1293,7 +1293,7 @@ class SearchBrandCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                brand.brandName ?? 'اسم غير محدد',
+                brand.brandName ?? 'unnamed'.tr(),
                 style: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.bold,
@@ -1313,7 +1313,7 @@ class SearchBrandCard extends StatelessWidget {
                   border: Border.all(color: Colors.blue.shade200, width: 0.5),
                 ),
                 child: Text(
-                  '#${brand.brandNumber ?? 'غير محدد'}',
+                  '#${brand.brandNumber ?? 'not_specified'.tr()}',
                   style: TextStyle(
                     color: Colors.blue.shade700,
                     fontSize: smallFontSize,
@@ -1338,7 +1338,7 @@ class SearchBrandCard extends StatelessWidget {
                 _buildIndicator(
                   icon: brand.country == 0 ? Icons.flag : Icons.public,
                   color: brand.country == 0 ? Colors.green : Colors.orange,
-                  text: brand.country == 0 ? 'مصر' : 'خارجي',
+                  text: brand.country == 0 ? 'egypt'.tr() : 'international'.tr(),
                   fontSize: smallFontSize,
                 ),
                 _buildIndicator(
@@ -1346,7 +1346,7 @@ class SearchBrandCard extends StatelessWidget {
                       ? Icons.verified
                       : Icons.precision_manufacturing,
                   color: brand.markOrModel == 0 ? Colors.purple : Colors.teal,
-                  text: brand.markOrModel == 0 ? 'علامة' : 'نموذج',
+                  text: brand.markOrModel == 0 ? 'trademark'.tr() : 'design'.tr(),
                   fontSize: smallFontSize,
                 ),
               ],
@@ -1541,7 +1541,7 @@ class SearchIssueCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "قضية #${issue.id}",
+                            'case'.tr(args: ['${issue.id}']),
                             style: TextStyle(
                               fontSize: isLargeScreen ? 16 : 14,
                               fontWeight: FontWeight.bold,
@@ -1550,7 +1550,7 @@ class SearchIssueCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            issue.refusedType.isNotEmpty ? issue.refusedType : "نوع غير محدد",
+                            issue.refusedType.isNotEmpty ? issue.refusedType : 'unspecified_type'.tr(),
                             style: TextStyle(
                               fontSize: isLargeScreen ? 12 : 11,
                               color: _getIssueTypeColor(issue.refusedType),
@@ -1570,7 +1570,7 @@ class SearchIssueCard extends StatelessWidget {
                 
                 // Brand Name
                 Text(
-                  "العلامة: ${issue.brandName.isNotEmpty ? issue.brandName : 'غير محدد'}",
+                  'trademark_2'.tr(args: ['${issue.brandName.isNotEmpty ? issue.brandName : 'not_specified'.tr()}']),
                   style: TextStyle(
                     fontSize: isLargeScreen ? 14 : 13,
                     fontWeight: FontWeight.w600,
@@ -1624,7 +1624,7 @@ class SearchIssueCard extends StatelessWidget {
 
   // Helper function to format dates
   String _formatDate(String dateString) {
-    if (dateString.isEmpty) return 'غير محدد';
+    if (dateString.isEmpty) return 'not_specified'.tr();
     
     try {
       // Parse the date string

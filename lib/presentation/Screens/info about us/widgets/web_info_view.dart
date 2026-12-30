@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../resources/Color_Manager.dart';
 import '../../../../resources/StringManager.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class WebInfoView extends StatelessWidget {
   const WebInfoView({super.key});
@@ -123,7 +124,7 @@ class WebInfoView extends StatelessWidget {
           
           // Company Name
           Text(
-            "من نحن",
+            'about_us'.tr(),
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontSize: isTablet ? 28 : 32,
               color: ColorManager.primary,
@@ -136,7 +137,7 @@ class WebInfoView extends StatelessWidget {
           
           // Company Description
           Text(
-            "شركة رائدة في مجال العلامات التجارية والملكية الفكرية",
+            'a_leading_company_in_trademarks_and'.tr(),
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontSize: isTablet ? 16 : 18,
               color: Colors.grey.shade600,
@@ -196,7 +197,7 @@ class WebInfoView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                "إحصائيات الشركة",
+                'company_statistics'.tr(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -208,11 +209,11 @@ class WebInfoView extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           
-          _buildStatItem("سنوات الخبرة", "10+", Icons.timeline),
+          _buildStatItem('years_of_experience'.tr(), "10+", Icons.timeline),
           const SizedBox(height: 12),
-          _buildStatItem("العملاء", "500+", Icons.people_outline),
+          _buildStatItem('clients'.tr(), "500+", Icons.people_outline),
           const SizedBox(height: 12),
-          _buildStatItem("العلامات المسجلة", "1000+", Icons.verified_outlined),
+          _buildStatItem('registered_trademarks'.tr(), "1000+", Icons.verified_outlined),
         ],
       ),
     );
@@ -280,7 +281,7 @@ class WebInfoView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "معلومات الشركة",
+                        'company_information'.tr(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -290,7 +291,7 @@ class WebInfoView extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "تعرف على مهمتنا ورؤيتنا وقيمنا",
+                        'learn_about_our_mission_vision_and'.tr(),
                         style: TextStyle(
                           fontSize: 14,
                           color: Colors.grey.shade600,
@@ -317,19 +318,19 @@ class WebInfoView extends StatelessWidget {
   Widget _buildInfoCardsColumn(BuildContext context, {required bool isTablet}) {
     final infoItems = [
       {
-        'title': "نـبـذة عنــا",
+        'title': 'about_us_2'.tr(),
         'content': StringConstant.aboutOur,
         'icon': Icons.info_outline,
         'colors': [Colors.blue.shade400, Colors.blue.shade600],
       },
       {
-        'title': "مهمتنــــــا",
+        'title': 'our_mission'.tr(),
         'content': StringConstant.ourRole,
         'icon': Icons.flag_outlined,
         'colors': [Colors.green.shade400, Colors.green.shade600],
       },
       {
-        'title': "رؤيتنـــــــــا",
+        'title': 'our_vision'.tr(),
         'content': StringConstant.ourVision,
         'icon': Icons.visibility_outlined,
         'colors': [Colors.purple.shade400, Colors.purple.shade600],

@@ -15,8 +15,8 @@ android/app/.cxx/
 android/app/.txt/
 
 
-# Web build
-web/
+# Web build output (the web/ source folder is tracked)
+build/web/
 
 # VSCode and IntelliJ
 .vscode/

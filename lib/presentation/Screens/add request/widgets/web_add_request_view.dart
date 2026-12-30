@@ -10,6 +10,7 @@ import '../../../../app/RequestState/RequestState.dart';
 import '../../../../resources/Color_Manager.dart';
 import '../../../../resources/StringManager.dart';
 import '../../../Controllar/RequestProvider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class WebAddRequestView extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -129,7 +130,7 @@ class WebAddRequestView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "تقديم طلب",
+                  'submit_request'.tr(),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 32,
@@ -140,7 +141,7 @@ class WebAddRequestView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "قم بملء النموذج أدناه لتقديم طلب جديد للعلامة التجارية",
+                  'fill_in_the_form_below_to'.tr(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 16,
@@ -211,7 +212,7 @@ class WebAddRequestView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "معلومات الطلب",
+                          'request_information'.tr(),
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -221,7 +222,7 @@ class WebAddRequestView extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          "أدخل البيانات الأساسية للطلب",
+                          'enter_the_basic_request_details'.tr(),
                           style: TextStyle(
                             fontSize: 14,
                             color: const Color(0xFF64748B),
@@ -243,20 +244,20 @@ class WebAddRequestView extends StatelessWidget {
                   _buildModernTextField(
                     context: context,
                     controller: nameController,
-                    label: "الاسم",
+                    label: 'name_2'.tr(),
                     icon: Icons.person_outline,
-                    hint: "أدخل اسم العلامة التجارية",
-                    validator: (val) => val!.isEmpty ? "هذا الحقل مطلوب" : null,
+                    hint: 'enter_the_trademark_name'.tr(),
+                    validator: (val) => val!.isEmpty ? 'this_field_is_required'.tr() : null,
                   ),
                   const SizedBox(height: 32),
                   _buildModernTextField(
                     context: context,
                     controller: descriptionController,
-                    label: "وصف النشاط بالتفصيل",
+                    label: 'detailed_business_description'.tr(),
                     icon: Icons.description_outlined,
-                    hint: "أدخل وصفاً مفصلاً للنشاط التجاري",
+                    hint: 'enter_a_detailed_description_of_the'.tr(),
                     maxLines: 5,
-                    validator: (val) => val!.isEmpty ? "هذا الحقل مطلوب" : null,
+                    validator: (val) => val!.isEmpty ? 'this_field_is_required'.tr() : null,
                   ),
                 ],
               ),
@@ -424,7 +425,7 @@ class WebAddRequestView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "الصور",
+                        'images_2'.tr(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -434,7 +435,7 @@ class WebAddRequestView extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "أضف صور العلامة التجارية",
+                        'add_trademark_images'.tr(),
                         style: TextStyle(
                           fontSize: 14,
                           color: const Color(0xFF64748B),
@@ -523,7 +524,7 @@ class WebAddRequestView extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  position == 1 ? "إضافة صورة" : "إضافة صورة أخرى",
+                  position == 1 ? 'add_image'.tr() : 'add_another_image_2'.tr(),
                   style: TextStyle(
                     color: ColorManager.primary,
                     fontFamily: StringConstant.fontName,
@@ -533,7 +534,7 @@ class WebAddRequestView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "اضغط لاختيار صورة",
+                  'tap_to_choose_an_image'.tr(),
                   style: TextStyle(
                     color: const Color(0xFF64748B),
                     fontFamily: StringConstant.fontName,
@@ -628,7 +629,7 @@ class WebAddRequestView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                "صورة ${position}",
+                'image_2'.tr(args: ['${position}']),
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 12,
@@ -667,7 +668,7 @@ class WebAddRequestView extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            "جاهز لإرسال الطلب؟",
+            'ready_to_submit_the_request'.tr(),
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w700,
@@ -677,7 +678,7 @@ class WebAddRequestView extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "تأكد من صحة جميع البيانات قبل الإرسال",
+            'make_sure_all_details_are_correct'.tr(),
             style: TextStyle(
               fontSize: 16,
               color: const Color(0xFF64748B),
@@ -732,7 +733,7 @@ class WebAddRequestView extends StatelessWidget {
                       Icon(Icons.send_rounded, color: Colors.white, size: 24),
                       const SizedBox(width: 12),
                       Text(
-                        "تقديم الطلب",
+                        'submit_request_2'.tr(),
                         style: TextStyle(
                           color: Colors.white,
                           fontFamily: StringConstant.fontName,
@@ -774,7 +775,7 @@ class WebAddRequestView extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                "اختيار مصدر الصورة",
+                'choose_image_source'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 20,
@@ -784,7 +785,7 @@ class WebAddRequestView extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                "اختر من أين تريد إضافة الصورة",
+                'choose_where_to_add_the_image'.tr(),
                 style: TextStyle(
                   fontFamily: StringConstant.fontName,
                   fontSize: 14,
@@ -798,7 +799,7 @@ class WebAddRequestView extends StatelessWidget {
                     child: _buildImageSourceButton(
                       context: context,
                       icon: Icons.camera_alt_outlined,
-                      title: "الكاميرا",
+                      title: 'camera'.tr(),
                       onTap: () {
                         Navigator.pop(context);
                         onPickImage(position, ImageSource.camera);
@@ -810,7 +811,7 @@ class WebAddRequestView extends StatelessWidget {
                     child: _buildImageSourceButton(
                       context: context,
                       icon: Icons.photo_library_outlined,
-                      title: "المعرض",
+                      title: 'gallery'.tr(),
                       onTap: () {
                         Navigator.pop(context);
                         onPickImage(position, ImageSource.gallery);
@@ -823,7 +824,7 @@ class WebAddRequestView extends StatelessWidget {
               TextButton(
                 onPressed: () => Navigator.pop(context),
                 child: Text(
-                  "إلغاء",
+                  'cancel'.tr(),
                   style: TextStyle(
                     fontFamily: StringConstant.fontName,
                     color: const Color(0xFF64748B),

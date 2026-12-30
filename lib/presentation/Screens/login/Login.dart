@@ -7,6 +7,7 @@ import 'package:kyuser/network/RestApi/Comman.dart';
 
 import 'widgets/mobile_view.dart';
 import 'widgets/web_view.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -32,9 +33,9 @@ class _LoginScreenState extends State<LoginScreen> {
   // Handle login similar to the old screen
   void _handleLogin(LoginProvider model) {
     if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-      toast("من فضلك ادخل جميع الحقول");
+      toast('please_fill_in_all_fields'.tr());
     } else if (_passwordController.text.length < 6) {
-      toast("الرقم السري غير صحيح");
+      toast('incorrect_password'.tr());
     } else {
       model.loginWithUserAndPassword(
         context: context,
@@ -84,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
       openWhatsappCrossPlatform(
         context: context,
         number: value,
-        text: "من فضلك قم بأرسال كلمة المرور الخاصة بي !",
+        text: 'please_send_me_my_password'.tr(),
       );
     });
   }
@@ -98,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
         await openWhatsappCrossPlatform(
           context: context,
           number: phoneNumber,
-          text: "من فضلك , اريد انشاء حساب جديد",
+          text: 'please_i_want_to_create_a'.tr(),
         );
       }
     } catch (e) {

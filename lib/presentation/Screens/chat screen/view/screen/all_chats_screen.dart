@@ -400,7 +400,7 @@ class ChatTile extends StatelessWidget {
         child: Text(
           chat.username?.isNotEmpty == true
               ? chat.username![0].toUpperCase()
-              : 'م',
+              : 'u'.tr(),
           style: TextStyle(
             color: Colors.white,
             fontSize: 24,

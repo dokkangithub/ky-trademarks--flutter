@@ -20,6 +20,7 @@ import '../../../../utilits/Local_User_Data.dart';
 import '../../../Controllar/GetSuccessPartners.dart';
 import '../../../Controllar/userProvider.dart';
 import '../../contacts/contacts.dart';
+import 'package:kyuser/utilits/language_helper.dart';
 
 class MobileProfileView extends StatefulWidget {
   const MobileProfileView({super.key});
@@ -345,7 +346,7 @@ class _MobileProfileViewState extends State<MobileProfileView> {
                 _buildMobileHelpOption(
                   context,
                   title: 'help'.tr(),
-                  subtitle: 'تواصل معنا للحصول على المساعدة',
+                  subtitle: 'contact_us_for_help'.tr(),
                   icon: Icons.support_agent,
                   color: Colors.blue.shade600,
                   onTap: _handleContactUs,
@@ -353,7 +354,7 @@ class _MobileProfileViewState extends State<MobileProfileView> {
                 _buildMobileHelpOption(
                   context,
                   title: 'rate_us'.tr(),
-                  subtitle: 'قيم تجربتك معنا',
+                  subtitle: 'rate_your_experience_with_us'.tr(),
                   icon: Icons.star_rate,
                   color: Colors.orange.shade600,
                   onTap: _launchRateApp,
@@ -361,15 +362,23 @@ class _MobileProfileViewState extends State<MobileProfileView> {
                 _buildMobileHelpOption(
                   context,
                   title: 'contact_us'.tr(),
-                  subtitle: 'طرق التواصل المختلفة',
+                  subtitle: 'different_ways_to_contact_us'.tr(),
                   icon: Icons.contact_phone,
                   color: Colors.green.shade600,
                   onTap: _handleContactUsTap,
                 ),
                 _buildMobileHelpOption(
                   context,
+                  title: 'language'.tr(),
+                  subtitle: AppLanguage.isArabic(context) ? 'English' : 'عربي',
+                  icon: Icons.language,
+                  color: Colors.teal.shade600,
+                  onTap: () => AppLanguage.toggle(context),
+                ),
+                _buildMobileHelpOption(
+                  context,
                   title: 'logout'.tr(),
-                  subtitle: 'تسجيل الخروج من الحساب',
+                  subtitle: 'log_out_of_your_account'.tr(),
                   icon: Icons.logout,
                   color: Colors.red.shade600,
                   onTap: _handleLogoutTap,
@@ -666,7 +675,7 @@ class _MobileProfileViewState extends State<MobileProfileView> {
           Icon(Icons.error_outline, color: Colors.red.shade600, size: 48),
           const SizedBox(height: 12),
           Text(
-            "حدث خطأ في تحميل الشركاء",
+            'an_error_occurred_while_loading_partners'.tr(),
             style: TextStyle(
               color: Colors.red.shade700,
               fontSize: 16,
@@ -769,7 +778,7 @@ class _MobileProfileViewState extends State<MobileProfileView> {
         await _openWhatsappCrossPlatform(
           context: context,
           number: phoneNumber,
-          text: "من فضلك , اريد انشاء حساب جديد",
+          text: 'please_i_want_to_create_a'.tr(),
         );
       }
     } catch (e) {

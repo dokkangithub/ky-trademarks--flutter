@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    One build serves both languages. The server sends this same index.html for
+    /, /ar and /en (see deploy/nginx-clientarea.conf); assets always load from /.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="KY Trade Marks customer portal">
+  <meta name="theme-color" content="#087f99">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KY Trade Marks">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>KY Trade Marks</title>
+
+  <!-- Start connecting to the CanvasKit CDN and font CDN while main.dart.js downloads -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Start downloading the app code immediately, in parallel with the bootstrap script -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="assets/assets/ShahidWeb-Medium.ttf" as="font" type="font/ttf" crossorigin>
+
+  <script>
+    // Pick the language before Flutter starts:
+    //   /en/...  or  ?lang=en  -> English,  otherwise Arabic (or the user's last choice).
+    (function () {
+      var lang = null;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'ar') lang = q;
+        if (!lang && /^\/en(\/|$)/.test(location.pathname)) lang = 'en';
+        if (!lang && /^\/ar(\/|$)/.test(location.pathname)) lang = 'ar';
+        if (!lang) lang = localStorage.getItem('ky_lang');
+      } catch (e) {}
+      lang = lang === 'en' ? 'en' : 'ar';
+      try { localStorage.setItem('ky_lang', lang); } catch (e) {}
+      window.kyInitialLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #ffffff; }
+    #ky-loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px;
+      background: #ffffff; z-index: 9999; transition: opacity .25s ease;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    #ky-loader img { width: 120px; height: 120px; border-radius: 24px; }
+    #ky-loader .bar {
+      width: 160px; height: 4px; border-radius: 4px; overflow: hidden;
+      background: #e7f2fa; position: relative;
+    }
+    #ky-loader .bar::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+      background: #155E7D; border-radius: 4px;
+      animation: ky-slide 1.1s ease-in-out infinite;
+    }
+    #ky-loader .txt { color: #155E7D; font-size: 14px; }
+    #ky-loader.hide { opacity: 0; pointer-events: none; }
+    @keyframes ky-slide { 0% { left: -40%; } 100% { left: 100%; } }
+  </style>
+</head>
+<body>
+  <!-- Shown instantly (pure HTML), removed when Flutter paints its first frame -->
+  <div id="ky-loader">
+    <img src="icons/logo-160.png" alt="KY Trade Marks" width="120" height="120">
+    <div class="bar"></div>
+    <div class="txt" id="ky-loader-txt">جاري التحميل…</div>
+  </div>
+  <script>
+    if (window.kyInitialLang === 'en') {
+      document.getElementById('ky-loader-txt').textContent = 'Loading…';
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('ky-loader');
+      if (!l) return;
+      l.classList.add('hide');
+      setTimeout(function () { l.remove(); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

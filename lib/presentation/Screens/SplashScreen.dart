@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shimmer/shimmer.dart';
@@ -15,7 +16,10 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  static const _animationDuration = Duration(seconds: 1);
+  // On web the browser already showed a loader while the app downloaded,
+  // so don't make the user wait another full second.
+  static const _animationDuration =
+      kIsWeb ? Duration(milliseconds: 250) : Duration(seconds: 1);
   Timer? _navigationTimer;
 
   @override

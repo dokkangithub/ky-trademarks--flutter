@@ -133,7 +133,7 @@ class WebPaymentView extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
           ),
           child: Text(
-            "طرق الدفع",
+            'payment methods'.tr(),
             style: TextStyle(
               color: ColorManager.primary,
               fontSize: 14,
@@ -144,7 +144,7 @@ class WebPaymentView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "اختر طريقة الدفع المناسبة لك",
+          'choose_the_payment_method_that_suits'.tr(),
           style: TextStyle(
             fontSize: isTablet ? 28 : 36,
             fontWeight: FontWeight.w700,
@@ -156,7 +156,7 @@ class WebPaymentView extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          "نوفر لك طرق دفع متعددة وآمنة لإتمام عملياتك بكل سهولة وثقة",
+          'we_offer_multiple_secure_payment_methods'.tr(),
           style: TextStyle(
             fontSize: isTablet ? 16 : 18,
             color: const Color(0xFF64748B),
@@ -171,9 +171,9 @@ class WebPaymentView extends StatelessWidget {
           runSpacing: 16,
           alignment: isTablet ? WrapAlignment.center : WrapAlignment.start,
           children: [
-            _buildFeatureItem(Icons.security, "آمن ومحمي"),
-            _buildFeatureItem(Icons.flash_on, "سريع ومباشر"),
-            _buildFeatureItem(Icons.support_agent, "دعم 24/7"),
+            _buildFeatureItem(Icons.security, 'safe_and_protected'.tr()),
+            _buildFeatureItem(Icons.flash_on, 'fast_and_direct'.tr()),
+            _buildFeatureItem(Icons.support_agent, '24_7_support'.tr()),
           ],
         ),
       ],
@@ -215,7 +215,7 @@ class WebPaymentView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "طرق الدفع المتاحة",
+            'available_payment_methods'.tr(),
             style: TextStyle(
               fontSize: screenWidth < 768 ? 24 : 28,
               fontWeight: FontWeight.w700,
@@ -225,7 +225,7 @@ class WebPaymentView extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "اختر من بين الطرق التالية لإتمام عملية الدفع",
+            'choose_one_of_the_following_methods'.tr(),
             style: TextStyle(
               fontSize: screenWidth < 768 ? 14 : 16,
               color: const Color(0xFF64748B),
@@ -264,35 +264,35 @@ class WebPaymentView extends StatelessWidget {
     final paymentOptions = [
       {
         'title': "commercial_bank_account".tr(),
-        'subtitle': "البنك التجاري الدولي",
+        'subtitle': 'commercial_international_bank_cib'.tr(),
         'icon': Icons.account_balance,
         'gradient': [const Color(0xFF3B82F6), const Color(0xFF1D4ED8)],
         'code': 'CIB',
       },
       {
         'title': "qatar_bank_account".tr(),
-        'subtitle': "بنك قطر الوطني",
+        'subtitle': 'qatar_national_bank_qnb'.tr(),
         'icon': Icons.account_balance_wallet,
         'gradient': [const Color(0xFF10B981), const Color(0xFF047857)],
         'code': 'QNB',
       },
       {
         'title': "ky_commercial_bank_account".tr(),
-        'subtitle': "حساب كي واي التجاري",
+        'subtitle': 'ky_commercial_account'.tr(),
         'icon': Icons.business,
         'gradient': [const Color(0xFFF59E0B), const Color(0xFFD97706)],
         'code': 'KY',
       },
       {
         'title': "commercial_bank_account".tr(),
-        'subtitle': "حساب بنكي تجاري",
+        'subtitle': 'commercial_bank_account_2'.tr(),
         'icon': Icons.credit_card,
         'gradient': [const Color(0xFF8B5CF6), const Color(0xFF7C3AED)],
         'code': 'BANK',
       },
       {
         'title': "pay_by_vc".tr(),
-        'subtitle': "فيزا وماستركارد",
+        'subtitle': 'visa_mastercard'.tr(),
         'icon': Icons.payment,
         'gradient': [const Color(0xFFEF4444), const Color(0xFFDC2626)],
         'code': 'CARD',
@@ -428,7 +428,7 @@ class WebPaymentView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Text(
-                "الأمان والحماية",
+                'security_protection'.tr(),
                 style: TextStyle(
                   fontSize: isSmallScreen ? 20 : 24,
                   fontWeight: FontWeight.w700,
@@ -440,7 +440,7 @@ class WebPaymentView extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            "نحن نضمن أعلى مستويات الأمان لحماية معلوماتك المالية والشخصية. جميع المعاملات محمية بتشفير عالي المستوى ومعايير الأمان الدولية.",
+            'we_guarantee_the_highest_level_of'.tr(),
             style: TextStyle(
               fontSize: isSmallScreen ? 14 : 16,
               color: const Color(0xFF64748B),
@@ -453,9 +453,9 @@ class WebPaymentView extends StatelessWidget {
             spacing: 24,
             runSpacing: 16,
             children: [
-              _buildSecurityFeature(Icons.lock, "تشفير SSL"),
-              _buildSecurityFeature(Icons.shield, "حماية البيانات"),
-              _buildSecurityFeature(Icons.verified, "معتمد دولياً"),
+              _buildSecurityFeature(Icons.lock, 'ssl_encryption'.tr()),
+              _buildSecurityFeature(Icons.shield, 'data_protection'.tr()),
+              _buildSecurityFeature(Icons.verified, 'internationally_certified'.tr()),
             ],
           ),
         ],
