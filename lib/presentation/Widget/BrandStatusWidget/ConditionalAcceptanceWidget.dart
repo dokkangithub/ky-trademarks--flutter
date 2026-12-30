@@ -432,32 +432,7 @@ class ConditionalAcceptanceWidget extends StatelessWidget {
                                   height: 5,
                                 ),
 
-                          checkNullValue(value: data.recordConditional)
-                              ? Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "renewal_date".tr(),
-                                      style: displayLarge,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                          padding:
-                                              const EdgeInsetsDirectional.only(
-                                                  end: 10),
-                                          child: Text(
-                                            "${brandDetailsDataEntity.AllResult[number].recordConditional}",
-                                            style: headline2,
-                                          )),
-                                    ),
-                                  ],
-                                )
-                              : const SizedBox(),
-                          !checkNullValue(value: data.recordConditional)
-                              ? SizedBox.shrink()
-                              : const SizedBox(
-                                  height: 5,
-                                ),
+                          // The recordal note is shown once above ("tadween"); it used to repeat here as "renewal_date".
 
                           checkNullValue(
                                   value: data.dateOfRegistrationConditional)
